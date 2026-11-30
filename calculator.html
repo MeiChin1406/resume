@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>B-EVEN PRO | Công Cụ Tính Toán Điểm Hòa Vốn & Độ Nhạy Lợi Nhuận</title>
+  <title id="pageTitle">B-EVEN PRO | Công Cụ Tính Toán Điểm Hòa Vốn & Độ Nhạy Lợi Nhuận</title>
   <meta name="description" content="Công cụ tài chính hiện đại tính toán điểm hòa vốn (CVP Analysis), đòn bẩy hoạt động, biên độ an toàn và ma trận độ nhạy lợi nhuận cho doanh nghiệp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-main: 'Plus Jakarta Sans', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
 
       /* Dark theme defaults */
@@ -137,6 +137,7 @@
       justify-content: center;
       color: white;
       box-shadow: 0 4px 14px var(--primary-glow);
+      flex-shrink: 0;
     }
 
     .brand-icon svg {
@@ -173,8 +174,44 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .btn-lang {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .btn-lang:hover {
+      color: var(--text-main);
+    }
+
+    .btn-lang.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 2px 8px var(--primary-glow);
     }
 
     /* Controls & Buttons */
@@ -191,6 +228,7 @@
       border: 1px solid transparent;
       outline: none;
       white-space: nowrap;
+      text-decoration: none;
     }
 
     .btn-secondary {
@@ -240,7 +278,7 @@
       color: var(--text-main);
       border: 1px solid var(--border-color);
       font-size: 0.85rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       outline: none;
       transition: var(--transition);
@@ -825,7 +863,7 @@
     }
 
     .sensitivity-cell.base-case::after {
-      content: '★ GỐC';
+      content: attr(data-base-tag);
       position: absolute;
       top: 2px;
       right: 4px;
@@ -971,34 +1009,6 @@
       line-height: 1.5;
     }
 
-    /* Modal / Popover */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(4px);
-      z-index: 1000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.active {
-      display: flex;
-      animation: fadeIn 0.2s ease-out;
-    }
-
-    .modal-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-xl);
-      max-width: 580px;
-      width: 100%;
-      padding: 24px;
-      box-shadow: var(--shadow-lg);
-    }
-
     /* Footer */
     footer.app-footer {
       margin-top: 48px;
@@ -1049,7 +1059,6 @@
       opacity: 1;
     }
 
-    /* Animations */
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -1106,35 +1115,47 @@
         </div>
         <div class="brand-title">
           <h1>B-EVEN PRO <span class="badge-pro">CVP Engine</span></h1>
-          <p>Phân tích Điểm Hòa Vốn & Ma Trận Độ Nhạy Lợi Nhuận Kinh Doanh</p>
+          <p id="appSub">Phân tích Điểm Hòa Vốn & Ma Trận Độ Nhạy Lợi Nhuận Kinh Doanh</p>
         </div>
       </div>
 
       <div class="header-actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher">
+          <button id="btnLangVi" class="btn-lang active" title="Chuyển sang Tiếng Việt">🇻🇳 Tiếng Việt</button>
+          <button id="btnLangZh" class="btn-lang" title="切換為繁體中文">🇹🇼 繁體中文</button>
+        </div>
+
+        <!-- Back to Resume button -->
+        <a href="index.html" class="btn btn-secondary" id="btnBackResume" title="Quay lại trang hồ sơ cá nhân">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span id="lblBackResume">Về Hồ Sơ</span>
+        </a>
+
         <!-- Currency selection -->
-        <select id="currencySelector" class="select-dropdown" title="Chọn loại tiền tệ">
+        <select id="currencySelector" class="select-dropdown" title="Chọn loại tiền tệ / 選擇貨幣">
           <option value="VND">🇻🇳 VNĐ (Đồng)</option>
-          <option value="USD">🇺🇸 USD ($)</option>
           <option value="TWD">🇹🇼 TWD (NT$)</option>
+          <option value="USD">🇺🇸 USD ($)</option>
           <option value="EUR">🇪🇺 EUR (€)</option>
         </select>
 
         <!-- Reset Button -->
         <button id="btnReset" class="btn btn-secondary" title="Khôi phục mặc định">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-          Mặc định
+          <span id="lblBtnReset">Mặc định</span>
         </button>
 
         <!-- Print/Export PDF -->
         <button id="btnPrint" class="btn btn-secondary" title="In hoặc Lưu báo cáo PDF">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-          Xuất PDF / In
+          <span id="lblBtnPrint">Xuất PDF / In</span>
         </button>
 
         <!-- Copy Summary -->
         <button id="btnCopySummary" class="btn btn-primary" title="Sao chép báo cáo tóm tắt">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          Sao chép Tóm tắt
+          <span id="lblBtnCopy">Sao chép Tóm tắt</span>
         </button>
 
         <!-- Theme Toggle -->
@@ -1147,15 +1168,15 @@
 
     <!-- Industry Presets -->
     <div class="presets-bar">
-      <span class="preset-label">
+      <span class="preset-label" id="lblPresetHeading">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-        Kịch bản mẫu:
+        <span id="presetLabelText">Kịch bản mẫu:</span>
       </span>
-      <button class="preset-btn active" data-preset="coffee">☕ Quán Cà Phê / F&B</button>
-      <button class="preset-btn" data-preset="fashion">👗 Thời trang E-Commerce</button>
-      <button class="preset-btn" data-preset="agency">💼 Agency / Dịch Vụ Số</button>
-      <button class="preset-btn" data-preset="bakery">🥐 Tiệm Bánh / Sản Xuất Nhỏ</button>
-      <button class="preset-btn" data-preset="custom">⚙️ Tự Thiết Lập</button>
+      <button class="preset-btn active" data-preset="coffee" id="presetBtnCoffee">☕ Quán Cà Phê / F&B</button>
+      <button class="preset-btn" data-preset="fashion" id="presetBtnFashion">👗 Thời trang E-Commerce</button>
+      <button class="preset-btn" data-preset="agency" id="presetBtnAgency">💼 Agency / Dịch Vụ Số</button>
+      <button class="preset-btn" data-preset="bakery" id="presetBtnBakery">🥐 Tiệm Bánh / Sản Xuất Nhỏ</button>
+      <button class="preset-btn" data-preset="custom" id="presetBtnCustom">⚙️ Tự Thiết Lập</button>
     </div>
 
     <!-- Main Dashboard -->
@@ -1168,24 +1189,24 @@
             <div class="icon-wrap">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
             </div>
-            Thông Số Tài Chính
+            <span id="paramPanelTitle">Thông Số Tài Chính</span>
           </div>
-          <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Chu kỳ: Tháng</span>
+          <span id="paramPanelCycle" style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Chu kỳ: Tháng</span>
         </div>
 
         <!-- 1. Giá bán & Sản lượng -->
         <div class="form-section">
           <div class="section-subtitle">
-            <span>1. Doanh Số & Kỳ Vọng</span>
+            <span id="sec1Title">1. Doanh Số & Kỳ Vọng</span>
             <span class="currency-tag">VNĐ</span>
           </div>
 
           <!-- Đơn giá bán -->
           <div class="input-group">
             <div class="input-label-row">
-              <label class="input-label" for="inputPrice">
+              <label class="input-label" for="inputPrice" id="lblInputPrice">
                 Đơn giá bán trung bình (P)
-                <span class="help-tooltip" title="Giá bán lẻ hoặc giá trung bình của 1 sản phẩm / dịch vụ">&#9432;</span>
+                <span class="help-tooltip" id="tipPrice" title="Giá bán lẻ hoặc giá trung bình của 1 sản phẩm / dịch vụ">&#9432;</span>
               </label>
             </div>
             <div class="input-wrapper">
@@ -1197,15 +1218,15 @@
           <!-- Sản lượng bán kỳ vọng -->
           <div class="input-group">
             <div class="input-label-row">
-              <label class="input-label" for="inputExpectedQty">
+              <label class="input-label" for="inputExpectedQty" id="lblInputExpectedQty">
                 Sản lượng kỳ vọng / tháng (Q)
-                <span class="help-tooltip" title="Số lượng sản phẩm hoặc đơn hàng ước tính bán ra trong 1 tháng">&#9432;</span>
+                <span class="help-tooltip" id="tipQty" title="Số lượng sản phẩm hoặc đơn hàng ước tính bán ra trong 1 tháng">&#9432;</span>
               </label>
               <span id="labelExpectedQty" class="badge-status success" style="font-family:var(--font-mono);">1.800 sp</span>
             </div>
             <div class="input-wrapper">
               <input type="text" id="inputExpectedQty" class="input-field formatted-number" value="1.800">
-              <span class="input-suffix">sp</span>
+              <span class="input-suffix unit-suffix-text">sp</span>
             </div>
             <div class="range-slider-wrapper">
               <input type="range" id="sliderExpectedQty" class="range-slider" min="10" max="10000" step="50" value="1800">
@@ -1215,9 +1236,9 @@
           <!-- Mục tiêu lợi nhuận -->
           <div class="input-group">
             <div class="input-label-row">
-              <label class="input-label" for="inputTargetProfit">
+              <label class="input-label" for="inputTargetProfit" id="lblInputTargetProfit">
                 Mục tiêu lợi nhuận / tháng
-                <span class="help-tooltip" title="Mức lợi nhuận ròng mà bạn mong muốn đạt được">&#9432;</span>
+                <span class="help-tooltip" id="tipTargetProfit" title="Mức lợi nhuận ròng mà bạn mong muốn đạt được">&#9432;</span>
               </label>
             </div>
             <div class="input-wrapper">
@@ -1230,18 +1251,18 @@
         <!-- 2. Biến phí đơn vị (Variable Costs) -->
         <div class="form-section">
           <div class="section-subtitle">
-            <span>2. Biến Phí / Đơn Vị (VC)</span>
+            <span id="sec2Title">2. Biến Phí / Đơn Vị (VC)</span>
             <button id="toggleVCBreakdown" class="toggle-breakdown-btn">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              Bóc tách chi tiết
+              <span id="lblBtnToggleVC">Bóc tách chi tiết</span>
             </button>
           </div>
 
           <div class="input-group">
             <div class="input-label-row">
-              <label class="input-label" for="inputUnitVC">
+              <label class="input-label" for="inputUnitVC" id="lblInputUnitVC">
                 Tổng biến phí cho 1 sản phẩm
-                <span class="help-tooltip" title="Chi phí chỉ phát sinh khi có sản phẩm bán ra: giá vốn, nguyên vật liệu, hoa hồng, đóng gói">&#9432;</span>
+                <span class="help-tooltip" id="tipUnitVC" title="Chi phí chỉ phát sinh khi có sản phẩm bán ra">&#9432;</span>
               </label>
               <span id="labelVCRatio" style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">37.8% giá bán</span>
             </div>
@@ -1253,9 +1274,7 @@
 
           <!-- Chi tiết biến phí -->
           <div id="vcItemizedList" class="itemized-container">
-            <div id="vcItemsContainer">
-              <!-- Item rows injected via JS -->
-            </div>
+            <div id="vcItemsContainer"></div>
             <button id="btnAddVCItem" class="btn-add-item">+ Thêm khoản biến phí</button>
           </div>
         </div>
@@ -1263,18 +1282,18 @@
         <!-- 3. Định phí cố định (Fixed Costs) -->
         <div class="form-section">
           <div class="section-subtitle">
-            <span>3. Tổng Định Phí / Tháng (FC)</span>
+            <span id="sec3Title">3. Tổng Định Phí / Tháng (FC)</span>
             <button id="toggleFCBreakdown" class="toggle-breakdown-btn">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              Bóc tách chi tiết
+              <span id="lblBtnToggleFC">Bóc tách chi tiết</span>
             </button>
           </div>
 
           <div class="input-group">
             <div class="input-label-row">
-              <label class="input-label" for="inputFixedCosts">
+              <label class="input-label" for="inputFixedCosts" id="lblInputFC">
                 Định phí cố định hàng tháng
-                <span class="help-tooltip" title="Chi phí phải trả dù không bán được đơn nào: tiền thuê mặt bằng, lương cơ bản, khấu hao, điện nước cơ bản">&#9432;</span>
+                <span class="help-tooltip" id="tipFC" title="Chi phí phải trả dù không bán được đơn nào: thuê nhà, lương cứng, khấu hao">&#9432;</span>
               </label>
             </div>
             <div class="input-wrapper">
@@ -1285,9 +1304,7 @@
 
           <!-- Chi tiết định phí -->
           <div id="fcItemizedList" class="itemized-container">
-            <div id="fcItemsContainer">
-              <!-- Item rows injected via JS -->
-            </div>
+            <div id="fcItemsContainer"></div>
             <button id="btnAddFCItem" class="btn-add-item">+ Thêm khoản định phí</button>
           </div>
         </div>
@@ -1303,11 +1320,11 @@
           <!-- Break-even Units -->
           <div class="kpi-card cyan">
             <div class="kpi-label">
-              <span>Sản Lượng Hòa Vốn</span>
+              <span id="lblKpiBEUnits">Sản Lượng Hòa Vốn</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></svg>
             </div>
             <div id="kpiBEUnits" class="kpi-value">1.143</div>
-            <div class="kpi-subtext">
+            <div class="kpi-subtext" id="subKpiBEUnits">
               <span>Đạt hòa vốn tại <strong id="kpiBEUnitsPct">63.5%</strong> kỳ vọng</span>
             </div>
           </div>
@@ -1315,11 +1332,11 @@
           <!-- Break-even Revenue -->
           <div class="kpi-card emerald">
             <div class="kpi-label">
-              <span>Doanh Thu Hòa Vốn</span>
+              <span id="lblKpiBERev">Doanh Thu Hòa Vốn</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
             </div>
             <div id="kpiBERevenue" class="kpi-value">51.428.571 ₫</div>
-            <div class="kpi-subtext">
+            <div class="kpi-subtext" id="subKpiBERev">
               <span>Doanh số tối thiểu cần đạt</span>
             </div>
           </div>
@@ -1327,24 +1344,24 @@
           <!-- Expected Profit -->
           <div id="cardExpectedProfit" class="kpi-card emerald">
             <div class="kpi-label">
-              <span>Lợi Nhuận Dự Kiến</span>
+              <span id="lblKpiExpProfit">Lợi Nhuận Dự Kiến</span>
               <span id="kpiProfitBadge" class="badge-status success">+ LÃI RÒNG</span>
             </div>
             <div id="kpiExpectedProfit" class="kpi-value">18.400.000 ₫</div>
-            <div class="kpi-subtext">
-              <span>Tại sản lượng <strong id="kpiExpQtySub">1.800</strong> sp/tháng</span>
+            <div class="kpi-subtext" id="subKpiExpProfit">
+              <span>Tại sản lượng <strong id="kpiExpQtySub">1.800</strong> <span class="unit-suffix-text">sp</span>/tháng</span>
             </div>
           </div>
 
           <!-- Margin of Safety -->
           <div class="kpi-card amber">
             <div class="kpi-label">
-              <span>Biên Độ An Toàn (MoS)</span>
+              <span id="lblKpiMoS">Biên Độ An Toàn (MoS)</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
             <div id="kpiMoSPct" class="kpi-value">36.5%</div>
-            <div class="kpi-subtext">
-              <span>Vùng đệm an toàn: <strong id="kpiMoSUnits">657</strong> sp</span>
+            <div class="kpi-subtext" id="subKpiMoS">
+              <span>Vùng đệm an toàn: <strong id="kpiMoSUnits">657</strong> <span class="unit-suffix-text">sp</span></span>
             </div>
           </div>
 
@@ -1353,19 +1370,19 @@
         <!-- Secondary Highlights Row -->
         <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:24px;">
           <div class="card" style="padding:14px 18px;">
-            <div style="font-size:0.72rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Số dư đảm phí (CM / sp)</div>
+            <div id="lblSubMetricCM" style="font-size:0.72rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Số dư đảm phí (CM / sp)</div>
             <div id="subMetricCM" style="font-family:var(--font-mono); font-size:1.15rem; font-weight:700; color:var(--text-main); margin-top:4px;">28.000 ₫</div>
             <div id="subMetricCMRatio" style="font-size:0.75rem; color:var(--text-muted);">Tỷ lệ Đảm phí: 62.2%</div>
           </div>
           <div class="card" style="padding:14px 18px;">
-            <div style="font-size:0.72rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Đòn bẩy hoạt động (DOL)</div>
+            <div id="lblSubMetricDOL" style="font-size:0.72rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Đòn bẩy hoạt động (DOL)</div>
             <div id="subMetricDOL" style="font-family:var(--font-mono); font-size:1.15rem; font-weight:700; color:var(--primary); margin-top:4px;">2.74x</div>
-            <div style="font-size:0.75rem; color:var(--text-muted);">Tăng 10% DT &rarr; Lợi nhuận tăng 27.4%</div>
+            <div id="subMetricDOLDesc" style="font-size:0.75rem; color:var(--text-muted);">Tăng 10% DT &rarr; Lợi nhuận tăng 27.4%</div>
           </div>
           <div class="card" style="padding:14px 18px;">
-            <div style="font-size:0.72rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Thời gian hòa vốn trong tháng</div>
+            <div id="lblSubMetricBEDays" style="font-size:0.72rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Thời gian hòa vốn trong tháng</div>
             <div id="subMetricBEDays" style="font-family:var(--font-mono); font-size:1.15rem; font-weight:700; color:var(--emerald); margin-top:4px;">Ngày 19</div>
-            <div style="font-size:0.75rem; color:var(--text-muted);">11 ngày còn lại tạo ra lợi nhuận ròng</div>
+            <div id="subMetricBEDaysDesc" style="font-size:0.75rem; color:var(--text-muted);">11 ngày còn lại tạo ra lợi nhuận ròng</div>
           </div>
         </div>
 
@@ -1373,21 +1390,21 @@
         <div class="card">
           <!-- Navigation Tabs -->
           <div class="tabs-header">
-            <button class="tab-nav-btn active" data-tab="tabChart">
+            <button class="tab-nav-btn active" data-tab="tabChart" id="btnTabChart">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-              Đồ Thị Hòa Vốn CVP
+              <span id="titleTabChart">Đồ Thị Hòa Vốn CVP</span>
             </button>
-            <button class="tab-nav-btn" data-tab="tabSensitivity">
+            <button class="tab-nav-btn" data-tab="tabSensitivity" id="btnTabSensitivity">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
-              Ma Trận Độ Nhạy 2 Chiều
+              <span id="titleTabSensitivity">Ma Trận Độ Nhạy 2 Chiều</span>
             </button>
-            <button class="tab-nav-btn" data-tab="tabScenarios">
+            <button class="tab-nav-btn" data-tab="tabScenarios" id="btnTabScenarios">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              Mô Phỏng Kịch Bản (What-If)
+              <span id="titleTabScenarios">Mô Phỏng Kịch Bản (What-If)</span>
             </button>
-            <button class="tab-nav-btn" data-tab="tabReport">
+            <button class="tab-nav-btn" data-tab="tabReport" id="btnTabReport">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-              Báo Cáo & Tư Vấn Chiến Lược
+              <span id="titleTabReport">Báo Cáo & Tư Vấn Chiến Lược</span>
             </button>
           </div>
 
@@ -1400,23 +1417,23 @@
             <div class="chart-legend">
               <div class="legend-item">
                 <span class="legend-dot" style="background:#10B981;"></span>
-                <span>Doanh thu (Total Revenue)</span>
+                <span id="legRevenue">Doanh thu (Total Revenue)</span>
               </div>
               <div class="legend-item">
                 <span class="legend-dot" style="background:#F43F5E;"></span>
-                <span>Tổng chi phí (Total Cost = FC + VC)</span>
+                <span id="legTotalCost">Tổng chi phí (Total Cost = FC + VC)</span>
               </div>
               <div class="legend-item">
                 <span class="legend-dot" style="background:#6B7280; border-top: 2px dashed #9CA3AF;"></span>
-                <span>Định phí cố định (Fixed Cost)</span>
+                <span id="legFixedCost">Định phí cố định (Fixed Cost)</span>
               </div>
               <div class="legend-item">
                 <span class="legend-dot" style="background:#6366F1; border-radius:50%;"></span>
-                <span>Điểm Hòa Vốn (Break-even Point)</span>
+                <span id="legBEPoint">Điểm Hòa Vốn (Break-even Point)</span>
               </div>
               <div class="legend-item">
                 <span class="legend-dot" style="background:#F59E0B; border-radius:50%;"></span>
-                <span>Sản lượng kỳ vọng hiện tại</span>
+                <span id="legExpQty">Sản lượng kỳ vọng hiện tại</span>
               </div>
             </div>
           </div>
@@ -1425,41 +1442,39 @@
           <div id="tabSensitivity" class="tab-content-panel">
             <div class="sensitivity-toolbar">
               <div>
-                <h3 style="font-size:0.95rem; font-weight:700;">Ma Trận Lợi Nhuận Ròng (Heatmap Sensitivity)</h3>
-                <p style="font-size:0.78rem; color:var(--text-muted);">Quan sát lợi nhuận thay đổi khi Giá Bán và Sản Lượng cùng biến động</p>
+                <h3 id="matrixHeading" style="font-size:0.95rem; font-weight:700;">Ma Trận Lợi Nhuận Ròng (Heatmap Sensitivity)</h3>
+                <p id="matrixSub" style="font-size:0.78rem; color:var(--text-muted);">Quan sát lợi nhuận thay đổi khi Giá Bán và Sản Lượng cùng biến động</p>
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
-                <label style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">Trục ma trận:</label>
+                <label id="lblMatrixAxis" style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">Trục ma trận:</label>
                 <select id="matrixModeSelector" class="select-dropdown">
-                  <option value="price_qty">Giá Bán vs Sản Lượng</option>
-                  <option value="price_vc">Giá Bán vs Biến Phí</option>
-                  <option value="fc_qty">Định Phí vs Sản Lượng</option>
+                  <option value="price_qty" id="optPriceQty">Giá Bán vs Sản Lượng</option>
+                  <option value="price_vc" id="optPriceVC">Giá Bán vs Biến Phí</option>
+                  <option value="fc_qty" id="optFCQty">Định Phí vs Sản Lượng</option>
                 </select>
               </div>
             </div>
 
             <div class="matrix-wrapper">
-              <table id="sensitivityTable" class="sensitivity-table">
-                <!-- Injected via JavaScript -->
-              </table>
+              <table id="sensitivityTable" class="sensitivity-table"></table>
             </div>
 
             <div style="display:flex; align-items:center; justify-content:space-between; margin-top:14px; font-size:0.75rem; color:var(--text-muted); flex-wrap:wrap; gap:8px;">
               <div style="display:flex; align-items:center; gap:16px;">
                 <div style="display:flex; align-items:center; gap:6px;">
                   <span style="width:14px; height:14px; border-radius:3px; background:rgba(244, 63, 94, 0.6); display:inline-block;"></span>
-                  <span>Lỗ ròng (Loss)</span>
+                  <span id="legendLoss">Lỗ ròng (Loss)</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:6px;">
                   <span style="width:14px; height:14px; border-radius:3px; background:rgba(245, 158, 11, 0.4); display:inline-block;"></span>
-                  <span>Cận hòa vốn (&plusmn;5%)</span>
+                  <span id="legendNearBE">Cận hòa vốn (&plusmn;5%)</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:6px;">
                   <span style="width:14px; height:14px; border-radius:3px; background:rgba(16, 185, 129, 0.6); display:inline-block;"></span>
-                  <span>Có lãi tốt (Profit)</span>
+                  <span id="legendProfit">Có lãi tốt (Profit)</span>
                 </div>
               </div>
-              <span>* Nhấp vào ô bất kỳ để nạp kịch bản đó vào bộ thông số chính</span>
+              <span id="matrixFootnote">* Nhấp vào ô bất kỳ để nạp kịch bản đó vào bộ thông số chính</span>
             </div>
           </div>
 
@@ -1469,12 +1484,12 @@
               
               <!-- Left: Sliders -->
               <div>
-                <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:14px;">Bộ Điều Khiển Kịch Bản Giả Lập</h3>
+                <h3 id="scenarioHeading" style="font-size:0.95rem; font-weight:700; margin-bottom:14px;">Bộ Điều Khiển Kịch Bản Giả Lập</h3>
                 
                 <!-- What-if Price -->
                 <div class="input-group">
                   <div class="input-label-row">
-                    <span class="input-label">1. Biến động Giá Bán: <strong id="wiPriceVal" style="color:var(--primary); font-family:var(--font-mono);">0%</strong></span>
+                    <span class="input-label"><span id="lblWIPrice">1. Biến động Giá Bán:</span> <strong id="wiPriceVal" style="color:var(--primary); font-family:var(--font-mono); margin-left:4px;">0%</strong></span>
                     <span id="wiPriceResult" style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">45.000 ₫</span>
                   </div>
                   <input type="range" id="sliderWIPrice" class="range-slider" min="-30" max="30" step="5" value="0">
@@ -1483,7 +1498,7 @@
                 <!-- What-if Volume -->
                 <div class="input-group">
                   <div class="input-label-row">
-                    <span class="input-label">2. Biến động Sản Lượng: <strong id="wiQtyVal" style="color:var(--primary); font-family:var(--font-mono);">0%</strong></span>
+                    <span class="input-label"><span id="lblWIQty">2. Biến động Sản Lượng:</span> <strong id="wiQtyVal" style="color:var(--primary); font-family:var(--font-mono); margin-left:4px;">0%</strong></span>
                     <span id="wiQtyResult" style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">1.800 sp</span>
                   </div>
                   <input type="range" id="sliderWIQty" class="range-slider" min="-30" max="30" step="5" value="0">
@@ -1492,7 +1507,7 @@
                 <!-- What-if VC -->
                 <div class="input-group">
                   <div class="input-label-row">
-                    <span class="input-label">3. Biến động Biến Phí / sp: <strong id="wiVCVal" style="color:var(--primary); font-family:var(--font-mono);">0%</strong></span>
+                    <span class="input-label"><span id="lblWIVC">3. Biến động Biến Phí / sp:</span> <strong id="wiVCVal" style="color:var(--primary); font-family:var(--font-mono); margin-left:4px;">0%</strong></span>
                     <span id="wiVCResult" style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">17.000 ₫</span>
                   </div>
                   <input type="range" id="sliderWIVC" class="range-slider" min="-30" max="30" step="5" value="0">
@@ -1501,23 +1516,23 @@
                 <!-- What-if FC -->
                 <div class="input-group">
                   <div class="input-label-row">
-                    <span class="input-label">4. Biến động Định Phí: <strong id="wiFCVal" style="color:var(--primary); font-family:var(--font-mono);">0%</strong></span>
+                    <span class="input-label"><span id="lblWIFC">4. Biến động Định Phí:</span> <strong id="wiFCVal" style="color:var(--primary); font-family:var(--font-mono); margin-left:4px;">0%</strong></span>
                     <span id="wiFCResult" style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">32.000.000 ₫</span>
                   </div>
                   <input type="range" id="sliderWIFC" class="range-slider" min="-30" max="30" step="5" value="0">
                 </div>
 
                 <button id="btnResetWhatIf" class="btn btn-secondary" style="margin-top:10px;">
-                  Đặt lại về 0%
+                  <span id="lblBtnResetWI">Đặt lại về 0%</span>
                 </button>
               </div>
 
               <!-- Right: Impact Tornado & Summary -->
               <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:18px;">
-                <h4 style="font-size:0.9rem; font-weight:700; margin-bottom:12px;">Tác Động Lên Lợi Nhuận Kịch Bản</h4>
+                <h4 id="wiImpactHeading" style="font-size:0.9rem; font-weight:700; margin-bottom:12px;">Tác Động Lên Lợi Nhuận Kịch Bản</h4>
 
                 <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid var(--border-color);">
-                  <span style="font-size:0.85rem; color:var(--text-muted);">Lợi nhuận kịch bản mới:</span>
+                  <span id="lblWINewProfit" style="font-size:0.85rem; color:var(--text-muted);">Lợi nhuận kịch bản mới:</span>
                   <div>
                     <span id="wiNewProfit" style="font-family:var(--font-mono); font-size:1.4rem; font-weight:800; color:var(--emerald);">18.400.000 ₫</span>
                     <div id="wiProfitDelta" style="font-size:0.75rem; text-align:right; font-weight:700; color:var(--text-muted);">Chênh lệch: 0 ₫ (0%)</div>
@@ -1525,11 +1540,11 @@
                 </div>
 
                 <!-- Sensitivity Ranking -->
-                <h5 style="font-size:0.78rem; text-transform:uppercase; color:var(--text-muted); font-weight:700; margin-bottom:12px; letter-spacing:0.04em;">Xếp Hạng Độ Nhạy Yếu Tố (Tác động khi thay đổi 10%)</h5>
+                <h5 id="lblTornadoHeading" style="font-size:0.78rem; text-transform:uppercase; color:var(--text-muted); font-weight:700; margin-bottom:12px; letter-spacing:0.04em;">Xếp Hạng Độ Nhạy Yếu Tố (Tác động khi thay đổi 10%)</h5>
 
                 <div class="tornado-bar-group">
                   <div class="tornado-header">
-                    <span>1. Giá bán (Price)</span>
+                    <span id="tornadoLblPrice">1. Giá bán (Price)</span>
                     <span id="tornadoRankPrice" style="font-weight:700; color:var(--emerald);">+44.0%</span>
                   </div>
                   <div class="tornado-track">
@@ -1541,7 +1556,7 @@
 
                 <div class="tornado-bar-group">
                   <div class="tornado-header">
-                    <span>2. Sản lượng (Volume)</span>
+                    <span id="tornadoLblQty">2. Sản lượng (Volume)</span>
                     <span id="tornadoRankQty" style="font-weight:700; color:var(--emerald);">+27.4%</span>
                   </div>
                   <div class="tornado-track">
@@ -1553,7 +1568,7 @@
 
                 <div class="tornado-bar-group">
                   <div class="tornado-header">
-                    <span>3. Biến phí đơn vị (VC)</span>
+                    <span id="tornadoLblVC">3. Biến phí đơn vị (VC)</span>
                     <span id="tornadoRankVC" style="font-weight:700; color:var(--rose);">-16.6%</span>
                   </div>
                   <div class="tornado-track">
@@ -1565,7 +1580,7 @@
 
                 <div class="tornado-bar-group">
                   <div class="tornado-header">
-                    <span>4. Định phí (FC)</span>
+                    <span id="tornadoLblFC">4. Định phí (FC)</span>
                     <span id="tornadoRankFC" style="font-weight:700; color:var(--rose);">-17.4%</span>
                   </div>
                   <div class="tornado-track">
@@ -1586,32 +1601,32 @@
               
               <!-- P&L Contribution Statement -->
               <div>
-                <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:12px;">Báo Cáo Thu Nhập Theo Số Dư Đảm Phí (P&L CVP)</h3>
+                <h3 id="pnlStatementTitle" style="font-size:0.95rem; font-weight:700; margin-bottom:12px;">Báo Cáo Thu Nhập Theo Số Dư Đảm Phí (P&L CVP)</h3>
                 <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:14px;">
                   <table class="pnl-table">
                     <tbody>
                       <tr>
-                        <td>1. Doanh thu bán hàng (Revenue)</td>
+                        <td id="pnlRowRev">1. Doanh thu bán hàng (Revenue)</td>
                         <td id="pnlRevenue">81.000.000 ₫</td>
                       </tr>
                       <tr>
-                        <td style="color:var(--text-muted); padding-left:18px;">- Tổng biến phí (Total Variable Costs)</td>
+                        <td id="pnlRowVC" style="color:var(--text-muted); padding-left:18px;">- Tổng biến phí (Total Variable Costs)</td>
                         <td id="pnlTotalVC" style="color:var(--rose);">(30.600.000 ₫)</td>
                       </tr>
                       <tr class="highlight-row">
-                        <td>= Số dư đảm phí gộp (Contribution Margin)</td>
+                        <td id="pnlRowCM">= Số dư đảm phí gộp (Contribution Margin)</td>
                         <td id="pnlTotalCM" style="color:var(--primary);">50.400.000 ₫</td>
                       </tr>
                       <tr>
-                        <td style="color:var(--text-muted); padding-left:18px;">- Tổng định phí cố định (Fixed Costs)</td>
+                        <td id="pnlRowFC" style="color:var(--text-muted); padding-left:18px;">- Tổng định phí cố định (Fixed Costs)</td>
                         <td id="pnlTotalFC" style="color:var(--rose);">(32.000.000 ₫)</td>
                       </tr>
                       <tr class="profit-row">
-                        <td>= Lợi nhuận trước thuế (EBIT / Net Operating Income)</td>
+                        <td id="pnlRowEBIT">= Lợi nhuận trước thuế (EBIT / Net Operating Income)</td>
                         <td id="pnlEBIT" style="color:var(--emerald);">18.400.000 ₫</td>
                       </tr>
                       <tr>
-                        <td style="font-size:0.78rem; color:var(--text-muted);">Sản lượng cần bán để đạt mục tiêu lợi nhuận (<span id="pnlTargetProfitText">15 tr</span>)</td>
+                        <td id="pnlRowTarget" style="font-size:0.78rem; color:var(--text-muted);">Sản lượng cần bán để đạt mục tiêu lợi nhuận (<span id="pnlTargetProfitText">15 tr</span>)</td>
                         <td id="pnlTargetQty" style="color:var(--cyan); font-weight:800;">1.679 sp</td>
                       </tr>
                     </tbody>
@@ -1621,26 +1636,18 @@
 
               <!-- Health Check & Diagnostics -->
               <div>
-                <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:12px;">Chẩn Đoán Sức Khỏe Tài Chính</h3>
+                <h3 id="diagTitle" style="font-size:0.95rem; font-weight:700; margin-bottom:12px;">Chẩn Đoán Sức Khỏe Tài Chính</h3>
                 <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:16px;">
-                  <div id="diagnosticMoS" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border-color);">
-                    <!-- Injected via JS -->
-                  </div>
-                  <div id="diagnosticDOL" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border-color);">
-                    <!-- Injected via JS -->
-                  </div>
-                  <div id="diagnosticCMR">
-                    <!-- Injected via JS -->
-                  </div>
+                  <div id="diagnosticMoS" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border-color);"></div>
+                  <div id="diagnosticDOL" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border-color);"></div>
+                  <div id="diagnosticCMR"></div>
                 </div>
               </div>
 
             </div>
 
             <!-- 4 Strategic Advisory Cards -->
-            <div class="advisory-grid" id="strategicAdvisoryContainer">
-              <!-- Injected via JS -->
-            </div>
+            <div class="advisory-grid" id="strategicAdvisoryContainer"></div>
 
           </div>
 
@@ -1652,11 +1659,11 @@
 
     <!-- Footer -->
     <footer class="app-footer">
-      <div>
+      <div id="footerBrand">
         <strong>B-EVEN PRO Engine</strong> &bull; Thiết kế chuẩn tài chính doanh nghiệp &bull; Hoạt động 100% Offline Single-File
       </div>
       <div>
-        Phát triển đồng bộ giao diện cho <a href="https://github.com/MeiChin1406/resume" target="_blank" rel="noopener">Lâm Mỹ Kim (Mei Chin)</a> &bull; 2026
+        <span id="footerCredit">Phát triển đồng bộ giao diện cho</span> <a href="index.html" target="_blank" rel="noopener">Lâm Mỹ Kim (林美金 / Mei Chin)</a> &bull; 2026
       </div>
     </footer>
 
@@ -1673,129 +1680,413 @@
     (function () {
       'use strict';
 
-      // --- 1. STATE & PRESETS ---
+      // --- 1. LOCALIZATION (i18n) DICTIONARIES ---
+      const i18n = {
+        vi: {
+          pageTitle: "B-EVEN PRO | Công Cụ Tính Toán Điểm Hòa Vốn & Độ Nhạy Lợi Nhuận",
+          appSub: "Phân tích Điểm Hòa Vốn & Ma Trận Độ Nhạy Lợi Nhuận Kinh Doanh",
+          btnBackResume: "Về Hồ Sơ",
+          btnReset: "Mặc định",
+          btnPrint: "Xuất PDF / In",
+          btnCopy: "Sao chép Tóm tắt",
+          presetLabelText: "Kịch bản mẫu:",
+          paramPanelTitle: "Thông Số Tài Chính",
+          paramPanelCycle: "Chu kỳ: Tháng",
+          sec1Title: "1. Doanh Số & Kỳ Vọng",
+          lblInputPrice: "Đơn giá bán trung bình (P)",
+          tipPrice: "Giá bán lẻ hoặc giá trung bình của 1 sản phẩm / dịch vụ",
+          lblInputExpectedQty: "Sản lượng kỳ vọng / tháng (Q)",
+          tipQty: "Số lượng sản phẩm hoặc đơn hàng ước tính bán ra trong 1 tháng",
+          lblInputTargetProfit: "Mục tiêu lợi nhuận / tháng",
+          tipTargetProfit: "Mức lợi nhuận ròng mà bạn mong muốn đạt được",
+          sec2Title: "2. Biến Phí / Đơn Vị (VC)",
+          lblBtnToggleVC: "Bóc tách chi tiết",
+          lblInputUnitVC: "Tổng biến phí cho 1 sản phẩm",
+          tipUnitVC: "Chi phí chỉ phát sinh khi có sản phẩm bán ra: giá vốn, nguyên vật liệu, hoa hồng, đóng gói",
+          btnAddVCItem: "+ Thêm khoản biến phí",
+          sec3Title: "3. Tổng Định Phí / Tháng (FC)",
+          lblBtnToggleFC: "Bóc tách chi tiết",
+          lblInputFC: "Định phí cố định hàng tháng",
+          tipFC: "Chi phí phải trả dù không bán được đơn nào: thuê mặt bằng, lương cơ bản, khấu hao, điện nước cơ bản",
+          btnAddFCItem: "+ Thêm khoản định phí",
+          
+          lblKpiBEUnits: "Sản Lượng Hòa Vốn",
+          lblKpiBERev: "Doanh Thu Hòa Vốn",
+          subKpiBERev: "Doanh số tối thiểu cần đạt",
+          lblKpiExpProfit: "Lợi Nhuận Dự Kiến",
+          badgeProfitPos: "+ LÃI RÒNG",
+          badgeProfitNeg: "- LỖ HOẠT ĐỘNG",
+          lblKpiMoS: "Biên Độ An Toàn (MoS)",
+          lblSubMetricCM: "Số dư đảm phí (CM / sp)",
+          lblSubMetricDOL: "Đòn bẩy hoạt động (DOL)",
+          lblSubMetricBEDays: "Thời gian hòa vốn trong tháng",
+          
+          titleTabChart: "Đồ Thị Hòa Vốn CVP",
+          titleTabSensitivity: "Ma Trận Độ Nhạy 2 Chiều",
+          titleTabScenarios: "Mô Phỏng Kịch Bản (What-If)",
+          titleTabReport: "Báo Cáo & Tư Vấn Chiến Lược",
+          
+          legRevenue: "Doanh thu (Total Revenue)",
+          legTotalCost: "Tổng chi phí (Total Cost = FC + VC)",
+          legFixedCost: "Định phí cố định (Fixed Cost)",
+          legBEPoint: "Điểm Hòa Vốn (Break-even Point)",
+          legExpQty: "Sản lượng kỳ vọng hiện tại",
+          chartAxisY: "Doanh thu & Chi phí",
+          chartAxisX: "Sản lượng (Sản phẩm / Đơn hàng)",
+          chartCalloutBE: "Hòa Vốn",
+
+          matrixHeading: "Ma Trận Lợi Nhuận Ròng (Heatmap Sensitivity)",
+          matrixSub: "Quan sát lợi nhuận thay đổi khi Giá Bán và Sản Lượng cùng biến động",
+          lblMatrixAxis: "Trục ma trận:",
+          optPriceQty: "Giá Bán vs Sản Lượng",
+          optPriceVC: "Giá Bán vs Biến Phí",
+          optFCQty: "Định Phí vs Sản Lượng",
+          matrixCornerPriceQty: "Sản lượng \\ Giá bán",
+          matrixCornerPriceVC: "Biến phí \\ Giá bán",
+          matrixCornerFCQty: "Định phí \\ Sản lượng",
+          legendLoss: "Lỗ ròng (Loss)",
+          legendNearBE: "Cận hòa vốn (±5%)",
+          legendProfit: "Có lãi tốt (Profit)",
+          matrixFootnote: "* Nhấp vào ô bất kỳ để nạp kịch bản đó vào bộ thông số chính",
+          baseTag: "★ GỐC",
+
+          scenarioHeading: "Bộ Điều Khiển Kịch Bản Giả Lập",
+          lblWIPrice: "1. Biến động Giá Bán:",
+          lblWIQty: "2. Biến động Sản Lượng:",
+          lblWIVC: "3. Biến động Biến Phí / sp:",
+          lblWIFC: "4. Biến động Định Phí:",
+          lblBtnResetWI: "Đặt lại về 0%",
+          wiImpactHeading: "Tác Động Lên Lợi Nhuận Kịch Bản",
+          lblWINewProfit: "Lợi nhuận kịch bản mới:",
+          lblTornadoHeading: "Xếp Hạng Độ Nhạy Yếu Tố (Tác động khi thay đổi 10%)",
+          tornadoLblPrice: "1. Giá bán (Price)",
+          tornadoLblQty: "2. Sản lượng (Volume)",
+          tornadoLblVC: "3. Biến phí đơn vị (VC)",
+          tornadoLblFC: "4. Định phí (FC)",
+
+          pnlStatementTitle: "Báo Cáo Thu Nhập Theo Số Dư Đảm Phí (P&L CVP)",
+          pnlRowRev: "1. Doanh thu bán hàng (Revenue)",
+          pnlRowVC: "- Tổng biến phí (Total Variable Costs)",
+          pnlRowCM: "= Số dư đảm phí gộp (Contribution Margin)",
+          pnlRowFC: "- Tổng định phí cố định (Fixed Costs)",
+          pnlRowEBIT: "= Lợi nhuận trước thuế (EBIT / Net Operating Income)",
+          pnlRowTarget: "Sản lượng cần bán để đạt mục tiêu lợi nhuận",
+          diagTitle: "Chẩn Đoán Sức Khỏe Tài Chính",
+
+          unitSuffix: "sp",
+          dayPrefix: "Ngày",
+          footerBrand: "<strong>B-EVEN PRO Engine</strong> &bull; Thiết kế chuẩn tài chính doanh nghiệp &bull; Hoạt động 100% Offline Single-File",
+          footerCredit: "Phát triển đồng bộ giao diện cho",
+          toastCopied: "Đã sao chép tóm tắt tài chính vào bộ nhớ tạm!",
+          toastReset: "Đã khôi phục dữ liệu ban đầu",
+          toastLoadedPreset: "Đã áp dụng mẫu",
+          toastAppliedScenario: "Đã nạp kịch bản: Lợi nhuận"
+        },
+        zh: {
+          pageTitle: "B-EVEN PRO | 商業損益平衡點 (CVP) 與利潤敏感度決策分析工具",
+          appSub: "商業損益平衡點 (CVP) 與利潤敏感度決策分析工具",
+          btnBackResume: "返回履歷",
+          btnReset: "恢復預設",
+          btnPrint: "匯出 PDF / 列印",
+          btnCopy: "複製財務摘要",
+          presetLabelText: "情境範例:",
+          paramPanelTitle: "財務營運參數設定",
+          paramPanelCycle: "計算週期：每月",
+          sec1Title: "1. 銷售預期與定價",
+          lblInputPrice: "平均銷售單價 (P)",
+          tipPrice: "商品或服務的平均零售定價",
+          lblInputExpectedQty: "每月預估銷售量 (Q)",
+          tipQty: "預計每月銷售之商品件數或訂單總數",
+          lblInputTargetProfit: "每月目標淨利潤",
+          tipTargetProfit: "扣除所有成本後期望達成的每月份淨營業利潤",
+          sec2Title: "2. 單位變動成本 (VC)",
+          lblBtnToggleVC: "展開明細項目",
+          lblInputUnitVC: "單件商品總變動成本",
+          tipUnitVC: "每賣出一件產品才會產生的費用（原料進貨、包材耗損、銷售抽成、運費）",
+          btnAddVCItem: "+ 新增變動成本項目",
+          sec3Title: "3. 每月固定成本總額 (FC)",
+          lblBtnToggleFC: "展開明細項目",
+          lblInputFC: "每月固定經常開銷 (租金/底薪等)",
+          tipFC: "無論是否有銷售業績皆必須支付的固定開銷（店面租金、人事底薪、設備折舊、營業水電等）",
+          btnAddFCItem: "+ 新增固定成本項目",
+          
+          lblKpiBEUnits: "損益平衡銷售量",
+          lblKpiBERev: "損益平衡營業額",
+          subKpiBERev: "達標即不虧本之最低門檻",
+          lblKpiExpProfit: "預期營運淨利",
+          badgeProfitPos: "+ 營運獲利",
+          badgeProfitNeg: "- 營運虧損",
+          lblKpiMoS: "安全邊際率 (MoS)",
+          lblSubMetricCM: "單位邊際貢獻 (CM / 件)",
+          lblSubMetricDOL: "營業槓桿係數 (DOL)",
+          lblSubMetricBEDays: "本月損益平衡達成日",
+          
+          titleTabChart: "CVP 損益平衡圖表",
+          titleTabSensitivity: "2D 利潤敏感度熱力圖",
+          titleTabScenarios: "What-If 情境模擬",
+          titleTabReport: "損益報告與經營策略顧問",
+          
+          legRevenue: "營業收入 (Total Revenue)",
+          legTotalCost: "總成本 (Total Cost = FC + VC)",
+          legFixedCost: "固定成本 (Fixed Cost)",
+          legBEPoint: "損益兩平點 (Break-even Point)",
+          legExpQty: "目前預期銷售量位置",
+          chartAxisY: "營收與成本",
+          chartAxisX: "銷售數量 (件 / 訂單)",
+          chartCalloutBE: "損益兩平",
+
+          matrixHeading: "淨利潤矩陣熱力圖 (Heatmap Sensitivity)",
+          matrixSub: "觀察當銷售單價與銷售數量同步變動時的淨利潤變化趨勢",
+          lblMatrixAxis: "熱力圖維度:",
+          optPriceQty: "銷售單價 vs 銷售數量",
+          optPriceVC: "銷售單價 vs 變動成本",
+          optFCQty: "固定成本 vs 銷售數量",
+          matrixCornerPriceQty: "銷售量 \\ 銷售單價",
+          matrixCornerPriceVC: "變動成本 \\ 銷售單價",
+          matrixCornerFCQty: "固定成本 \\ 銷售量",
+          legendLoss: "虧損 (Loss)",
+          legendNearBE: "接近損益兩平 (±5%)",
+          legendProfit: "獲利充沛 (Profit)",
+          matrixFootnote: "* 點擊任何儲存格即可將該情境數值直接套用至主參數",
+          baseTag: "★ 基準",
+
+          scenarioHeading: "情境模擬控制器 (What-If Analysis)",
+          lblWIPrice: "1. 銷售單價變動:",
+          lblWIQty: "2. 銷售數量變動:",
+          lblWIVC: "3. 單位變動成本變動:",
+          lblWIFC: "4. 固定成本變動:",
+          lblBtnResetWI: "全部歸零 (0%)",
+          wiImpactHeading: "模擬情境淨利影響評估",
+          lblWINewProfit: "新情境預估淨利:",
+          lblTornadoHeading: "敏感度因子排名 (當各變數單獨變動 10% 之獲利衝擊)",
+          tornadoLblPrice: "1. 銷售單價 (Price)",
+          tornadoLblQty: "2. 銷售數量 (Volume)",
+          tornadoLblVC: "3. 單位變動成本 (VC)",
+          tornadoLblFC: "4. 固定成本 (FC)",
+
+          pnlStatementTitle: "邊際貢獻損益表 (CVP Contribution Statement)",
+          pnlRowRev: "1. 營業收入 (Revenue)",
+          pnlRowVC: "- 變動成本總額 (Total Variable Costs)",
+          pnlRowCM: "= 邊際貢獻總額 (Contribution Margin)",
+          pnlRowFC: "- 固定成本總額 (Fixed Costs)",
+          pnlRowEBIT: "= 稅前營業淨利 (EBIT / Net Operating Income)",
+          pnlRowTarget: "達成目標利潤所需銷售量",
+          diagTitle: "財務體質診斷與風險評估",
+
+          unitSuffix: "件",
+          dayPrefix: "第",
+          footerBrand: "<strong>B-EVEN PRO Engine</strong> &bull; 專業財務管理工程級設計 &bull; 100% 獨立單一檔案離線運行",
+          footerCredit: "版面風格同步設計由",
+          toastCopied: "已將財務摘要報表複製到剪貼簿！",
+          toastReset: "已恢復為預設範例數值",
+          toastLoadedPreset: "已載入情境",
+          toastAppliedScenario: "已套用情境：淨利"
+        }
+      };
+
+      let currentLang = 'vi';
+
+      // --- 2. CURRENCY & PRESETS ---
       const CURRENCIES = {
         VND: { symbol: '₫', decimals: 0, thousandsSep: '.', decimalSep: ',', rate: 1, name: 'VNĐ' },
-        USD: { symbol: '$', decimals: 2, thousandsSep: ',', decimalSep: '.', rate: 0.000039, name: 'USD' },
         TWD: { symbol: 'NT$', decimals: 0, thousandsSep: ',', decimalSep: '.', rate: 0.00127, name: 'TWD' },
-        EUR: { symbol: '€', decimals: 2, thousandsSep: '.', decimalSep: ',', rate: 0.000037, name: 'EUR' }
+        USD: { symbol: '$', decimals: 2, thousandsSep: ',', decimalSep: '.', rate: 0.000039, name: 'USD' },
+        EUR: { symbol: '€', decimals: 2, thousandsSep: ',', decimalSep: '.', rate: 0.000037, name: 'EUR' }
       };
 
       let currentCurrency = 'VND';
 
-      // Presets database
+      // Bilingual Presets Database
       const PRESETS = {
         coffee: {
-          name: 'Quán Cà Phê / F&B',
+          name_vi: '☕ Quán Cà Phê / F&B',
+          name_zh: '☕ 咖啡廳 / 餐飲門市',
           price: 45000,
           expectedQty: 1800,
           targetProfit: 15000000,
           vc: 17000,
           fc: 32000000,
-          vcItems: [
-            { name: 'Hạt cafe & sữa/syrup', value: 9000 },
-            { name: 'Ly nhựa, ống hút, túi mang đi', value: 3000 },
-            { name: 'Phí chiết khấu app giao hàng', value: 5000 }
-          ],
-          fcItems: [
-            { name: 'Thuê mặt bằng mặt phố', value: 16000000 },
-            { name: 'Lương cứng 2 barista & thu ngân', value: 11000000 },
-            { name: 'Điện, nước, internet kinh doanh', value: 3000000 },
-            { name: 'Khấu hao máy pha espresso & máy xay', value: 2000000 }
-          ]
+          vcItems: {
+            vi: [
+              { name: 'Hạt cafe & sữa/syrup', value: 9000 },
+              { name: 'Ly nhựa, ống hút, túi mang đi', value: 3000 },
+              { name: 'Phí chiết khấu app giao hàng', value: 5000 }
+            ],
+            zh: [
+              { name: '咖啡豆、鮮乳與糖漿原料', value: 9000 },
+              { name: '外帶紙杯、吸管與外帶袋', value: 3000 },
+              { name: '外送平台抽成與包裝耗損', value: 5000 }
+            ]
+          },
+          fcItems: {
+            vi: [
+              { name: 'Thuê mặt bằng mặt phố', value: 16000000 },
+              { name: 'Lương cứng 2 barista & thu ngân', value: 11000000 },
+              { name: 'Điện, nước, internet kinh doanh', value: 3000000 },
+              { name: 'Khấu hao máy pha espresso & máy xay', value: 2000000 }
+            ],
+            zh: [
+              { name: '市區店面每月租金', value: 16000000 },
+              { name: '正職吧台手與收銀員底薪', value: 11000000 },
+              { name: '營業用水電瓦斯與網路費', value: 3000000 },
+              { name: '義式咖啡機與磨豆機設備折舊', value: 2000000 }
+            ]
+          }
         },
         fashion: {
-          name: 'Thời trang E-Commerce',
+          name_vi: '👗 Thời trang E-Commerce',
+          name_zh: '👗 服飾電商 (蝦皮/TikTok)',
           price: 250000,
           expectedQty: 450,
           targetProfit: 25000000,
           vc: 135000,
           fc: 22000000,
-          vcItems: [
-            { name: 'Giá vốn nhập hàng sỉ (COGS)', value: 85000 },
-            { name: 'Hộp carton, giấy nến & quà tặng', value: 8000 },
-            { name: 'Phí sàn Shopee/TikTok Shop (12%)', value: 30000 },
-            { name: 'Bù ship & voucher đơn hàng', value: 12000 }
-          ],
-          fcItems: [
-            { name: 'Kho bãi & studio chụp lookbook', value: 8000000 },
-            { name: 'Ngân sách Ads cố định (Brand)', value: 9000000 },
-            { name: 'Lương nhân viên CSKH & đóng gói', value: 5000000 }
-          ]
+          vcItems: {
+            vi: [
+              { name: 'Giá vốn nhập hàng sỉ (COGS)', value: 85000 },
+              { name: 'Hộp carton, giấy nến & quà tặng', value: 8000 },
+              { name: 'Phí sàn Shopee/TikTok Shop (12%)', value: 30000 },
+              { name: 'Bù ship & voucher đơn hàng', value: 12000 }
+            ],
+            zh: [
+              { name: '批發進貨成本 (COGS)', value: 85000 },
+              { name: '包裝紙盒、防塵紙與贈品', value: 8000 },
+              { name: '蝦皮/TikTok 平台手續費 (12%)', value: 30000 },
+              { name: '運費補貼與折扣券折讓', value: 12000 }
+            ]
+          },
+          fcItems: {
+            vi: [
+              { name: 'Kho bãi & studio chụp lookbook', value: 8000000 },
+              { name: 'Ngân sách Ads cố định (Brand)', value: 9000000 },
+              { name: 'Lương nhân viên CSKH & đóng gói', value: 5000000 }
+            ],
+            zh: [
+              { name: '倉儲空間與商品攝影棚租金', value: 8000000 },
+              { name: '品牌固定廣告預算 (Meta/TikTok)', value: 9000000 },
+              { name: '正職美編與包裝出貨人員薪水', value: 5000000 }
+            ]
+          }
         },
         agency: {
-          name: 'Agency / Dịch Vụ Số',
+          name_vi: '💼 Agency / Dịch Vụ Số',
+          name_zh: '💼 數位 Agency / 專案接案',
           price: 15000000,
           expectedQty: 8,
           targetProfit: 40000000,
           vc: 4500000,
           fc: 44000000,
-          vcItems: [
-            { name: 'Freelancer chuyên môn hỗ trợ', value: 3500000 },
-            { name: 'Chi phí tiếp khách & hợp đồng', value: 1000000 }
-          ],
-          fcItems: [
-            { name: 'Thuê văn phòng co-working', value: 12000000 },
-            { name: 'Lương cứng core team (4 người)', value: 26000000 },
-            { name: 'Bản quyền phần mềm (Figma, AI, Cloud)', value: 4000000 },
-            { name: 'Kế toán & thủ tục pháp lý', value: 2000000 }
-          ]
+          vcItems: {
+            vi: [
+              { name: 'Freelancer chuyên môn hỗ trợ', value: 3500000 },
+              { name: 'Chi phí tiếp khách & hợp đồng', value: 1000000 }
+            ],
+            zh: [
+              { name: '外部特約外包工程師/設計師', value: 3500000 },
+              { name: '客戶提案與簽約業務交際費', value: 1000000 }
+            ]
+          },
+          fcItems: {
+            vi: [
+              { name: 'Thuê văn phòng co-working', value: 12000000 },
+              { name: 'Lương cứng core team (4 người)', value: 26000000 },
+              { name: 'Bản quyền phần mềm (Figma, AI, Cloud)', value: 4000000 },
+              { name: 'Kế toán & thủ tục pháp lý', value: 2000000 }
+            ],
+            zh: [
+              { name: '共同工作空間辦公室租金', value: 12000000 },
+              { name: '核心團隊固定薪資 (4人)', value: 26000000 },
+              { name: '雲端軟體授權 (Figma, AI, Cloud)', value: 4000000 },
+              { name: '特聘會計師與法律顧問費用', value: 2000000 }
+            ]
+          }
         },
         bakery: {
-          name: 'Tiệm Bánh / Sản Xuất Nhỏ',
+          name_vi: '🥐 Tiệm Bánh / Sản Xuất Nhỏ',
+          name_zh: '🥐 烘焙坊 / 小型製造',
           price: 65000,
           expectedQty: 1200,
           targetProfit: 18000000,
           vc: 24000,
           fc: 28000000,
-          vcItems: [
-            { name: 'Bột, bơ Anchor, trứng, sữa', value: 18000 },
-            { name: 'Hộp bánh kính, ruy băng', value: 4000 },
-            { name: 'Điện nướng lò trên mỗi mẻ', value: 2000 }
-          ],
-          fcItems: [
-            { name: 'Thuê mặt bằng cửa hàng', value: 14000000 },
-            { name: 'Lương thợ làm bánh chính', value: 9000000 },
-            { name: 'Khấu hao lò nướng công nghiệp', value: 3000000 },
-            { name: 'Bảo trì thiết bị định kỳ', value: 2000000 }
-          ]
+          vcItems: {
+            vi: [
+              { name: 'Bột, bơ Anchor, trứng, sữa', value: 18000 },
+              { name: 'Hộp bánh kính, ruy băng', value: 4000 },
+              { name: 'Điện nướng lò trên mỗi mẻ', value: 2000 }
+            ],
+            zh: [
+              { name: '進口奶油、麵粉、雞蛋鮮乳', value: 18000 },
+              { name: '精緻蛋糕透明外盒與鍛帶', value: 4000 },
+              { name: '每爐烘焙用電與瓦斯消耗', value: 2000 }
+            ]
+          },
+          fcItems: {
+            vi: [
+              { name: 'Thuê mặt bằng cửa hàng', value: 14000000 },
+              { name: 'Lương thợ làm bánh chính', value: 9000000 },
+              { name: 'Khấu hao lò nướng công nghiệp', value: 3000000 },
+              { name: 'Bảo trì thiết bị định kỳ', value: 2000000 }
+            ],
+            zh: [
+              { name: '烘焙門市實體店面租金', value: 14000000 },
+              { name: '主廚烘焙師固定薪資', value: 9000000 },
+              { name: '商用大烤箱與攪拌機設備折舊', value: 3000000 },
+              { name: '設備定期清洗與衛生保養', value: 2000000 }
+            ]
+          }
         },
         custom: {
-          name: 'Tùy Chỉnh Riêng',
+          name_vi: '⚙️ Tự Thiết Lập',
+          name_zh: '⚙️ 自訂商業模型',
           price: 100000,
           expectedQty: 500,
           targetProfit: 10000000,
           vc: 40000,
           fc: 15000000,
-          vcItems: [
-            { name: 'Chi phí trực tiếp 1', value: 25000 },
-            { name: 'Chi phí trực tiếp 2', value: 15000 }
-          ],
-          fcItems: [
-            { name: 'Chi phí cố định 1', value: 10000000 },
-            { name: 'Chi phí cố định 2', value: 5000000 }
-          ]
+          vcItems: {
+            vi: [
+              { name: 'Chi phí trực tiếp 1', value: 25000 },
+              { name: 'Chi phí trực tiếp 2', value: 15000 }
+            ],
+            zh: [
+              { name: '直接變動成本 1', value: 25000 },
+              { name: '直接變動成本 2', value: 15000 }
+            ]
+          },
+          fcItems: {
+            vi: [
+              { name: 'Chi phí cố định 1', value: 10000000 },
+              { name: 'Chi phí cố định 2', value: 5000000 }
+            ],
+            zh: [
+              { name: '固定經常支出 1', value: 10000000 },
+              { name: '固定經常支出 2', value: 5000000 }
+            ]
+          }
         }
       };
 
-      // Current working state
+      // State
       let appState = {
         price: PRESETS.coffee.price,
         expectedQty: PRESETS.coffee.expectedQty,
         targetProfit: PRESETS.coffee.targetProfit,
         unitVC: PRESETS.coffee.vc,
         fixedCosts: PRESETS.coffee.fc,
-        vcItems: JSON.parse(JSON.stringify(PRESETS.coffee.vcItems)),
-        fcItems: JSON.parse(JSON.stringify(PRESETS.coffee.fcItems)),
+        vcItems: JSON.parse(JSON.stringify(PRESETS.coffee.vcItems.vi)),
+        fcItems: JSON.parse(JSON.stringify(PRESETS.coffee.fcItems.vi)),
         whatIf: { price: 0, qty: 0, vc: 0, fc: 0 },
-        matrixMode: 'price_qty'
+        matrixMode: 'price_qty',
+        activePreset: 'coffee'
       };
 
-      // --- 2. FORMATTING HELPERS ---
+      // --- 3. FORMATTING HELPERS ---
       function formatNumber(num) {
         if (isNaN(num) || !isFinite(num)) return '0';
+        const sep = currentCurrency === 'USD' || currentCurrency === 'EUR' ? ',' : '.';
         const parts = Math.round(num).toString().split('.');
-        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, sep);
         return parts.join('.');
       }
 
@@ -1826,8 +2117,94 @@
         return isNaN(val) ? 0 : val;
       }
 
-      // --- 3. DOM ELEMENTS ---
+      // --- 4. DOM ELEMENTS ---
       const el = {
+        pageTitle: document.getElementById('pageTitle'),
+        appSub: document.getElementById('appSub'),
+        btnLangVi: document.getElementById('btnLangVi'),
+        btnLangZh: document.getElementById('btnLangZh'),
+        btnBackResume: document.getElementById('btnBackResume'),
+        lblBackResume: document.getElementById('lblBackResume'),
+        lblBtnReset: document.getElementById('lblBtnReset'),
+        lblBtnPrint: document.getElementById('lblBtnPrint'),
+        lblBtnCopy: document.getElementById('lblBtnCopy'),
+        presetLabelText: document.getElementById('presetLabelText'),
+        paramPanelTitle: document.getElementById('paramPanelTitle'),
+        paramPanelCycle: document.getElementById('paramPanelCycle'),
+        sec1Title: document.getElementById('sec1Title'),
+        lblInputPrice: document.getElementById('lblInputPrice'),
+        tipPrice: document.getElementById('tipPrice'),
+        lblInputExpectedQty: document.getElementById('lblInputExpectedQty'),
+        tipQty: document.getElementById('tipQty'),
+        lblInputTargetProfit: document.getElementById('lblInputTargetProfit'),
+        tipTargetProfit: document.getElementById('tipTargetProfit'),
+        sec2Title: document.getElementById('sec2Title'),
+        lblBtnToggleVC: document.getElementById('lblBtnToggleVC'),
+        lblInputUnitVC: document.getElementById('lblInputUnitVC'),
+        tipUnitVC: document.getElementById('tipUnitVC'),
+        btnAddVCItem: document.getElementById('btnAddVCItem'),
+        sec3Title: document.getElementById('sec3Title'),
+        lblBtnToggleFC: document.getElementById('lblBtnToggleFC'),
+        lblInputFC: document.getElementById('lblInputFC'),
+        tipFC: document.getElementById('tipFC'),
+        btnAddFCItem: document.getElementById('btnAddFCItem'),
+
+        lblKpiBEUnits: document.getElementById('lblKpiBEUnits'),
+        lblKpiBERev: document.getElementById('lblKpiBERev'),
+        subKpiBERev: document.getElementById('subKpiBERev'),
+        lblKpiExpProfit: document.getElementById('lblKpiExpProfit'),
+        lblKpiMoS: document.getElementById('lblKpiMoS'),
+        lblSubMetricCM: document.getElementById('lblSubMetricCM'),
+        lblSubMetricDOL: document.getElementById('lblSubMetricDOL'),
+        lblSubMetricBEDays: document.getElementById('lblSubMetricBEDays'),
+
+        titleTabChart: document.getElementById('titleTabChart'),
+        titleTabSensitivity: document.getElementById('titleTabSensitivity'),
+        titleTabScenarios: document.getElementById('titleTabScenarios'),
+        titleTabReport: document.getElementById('titleTabReport'),
+
+        legRevenue: document.getElementById('legRevenue'),
+        legTotalCost: document.getElementById('legTotalCost'),
+        legFixedCost: document.getElementById('legFixedCost'),
+        legBEPoint: document.getElementById('legBEPoint'),
+        legExpQty: document.getElementById('legExpQty'),
+
+        matrixHeading: document.getElementById('matrixHeading'),
+        matrixSub: document.getElementById('matrixSub'),
+        lblMatrixAxis: document.getElementById('lblMatrixAxis'),
+        optPriceQty: document.getElementById('optPriceQty'),
+        optPriceVC: document.getElementById('optPriceVC'),
+        optFCQty: document.getElementById('optFCQty'),
+        legendLoss: document.getElementById('legendLoss'),
+        legendNearBE: document.getElementById('legendNearBE'),
+        legendProfit: document.getElementById('legendProfit'),
+        matrixFootnote: document.getElementById('matrixFootnote'),
+
+        scenarioHeading: document.getElementById('scenarioHeading'),
+        lblWIPrice: document.getElementById('lblWIPrice'),
+        lblWIQty: document.getElementById('lblWIQty'),
+        lblWIVC: document.getElementById('lblWIVC'),
+        lblWIFC: document.getElementById('lblWIFC'),
+        lblBtnResetWI: document.getElementById('lblBtnResetWI'),
+        wiImpactHeading: document.getElementById('wiImpactHeading'),
+        lblWINewProfit: document.getElementById('lblWINewProfit'),
+        lblTornadoHeading: document.getElementById('lblTornadoHeading'),
+        tornadoLblPrice: document.getElementById('tornadoLblPrice'),
+        tornadoLblQty: document.getElementById('tornadoLblQty'),
+        tornadoLblVC: document.getElementById('tornadoLblVC'),
+        tornadoLblFC: document.getElementById('tornadoLblFC'),
+
+        pnlStatementTitle: document.getElementById('pnlStatementTitle'),
+        pnlRowRev: document.getElementById('pnlRowRev'),
+        pnlRowVC: document.getElementById('pnlRowVC'),
+        pnlRowCM: document.getElementById('pnlRowCM'),
+        pnlRowFC: document.getElementById('pnlRowFC'),
+        pnlRowEBIT: document.getElementById('pnlRowEBIT'),
+        pnlRowTarget: document.getElementById('pnlRowTarget'),
+        diagTitle: document.getElementById('diagTitle'),
+        footerBrand: document.getElementById('footerBrand'),
+        footerCredit: document.getElementById('footerCredit'),
+
         inputPrice: document.getElementById('inputPrice'),
         inputExpectedQty: document.getElementById('inputExpectedQty'),
         sliderExpectedQty: document.getElementById('sliderExpectedQty'),
@@ -1840,12 +2217,10 @@
         toggleVCBreakdown: document.getElementById('toggleVCBreakdown'),
         vcItemizedList: document.getElementById('vcItemizedList'),
         vcItemsContainer: document.getElementById('vcItemsContainer'),
-        btnAddVCItem: document.getElementById('btnAddVCItem'),
 
         toggleFCBreakdown: document.getElementById('toggleFCBreakdown'),
         fcItemizedList: document.getElementById('fcItemizedList'),
         fcItemsContainer: document.getElementById('fcItemsContainer'),
-        btnAddFCItem: document.getElementById('btnAddFCItem'),
 
         currencySelector: document.getElementById('currencySelector'),
         currencySymbols: document.querySelectorAll('.currency-symbol'),
@@ -1854,18 +2229,25 @@
         // KPIs
         kpiBEUnits: document.getElementById('kpiBEUnits'),
         kpiBEUnitsPct: document.getElementById('kpiBEUnitsPct'),
+        subKpiBEUnits: document.getElementById('subKpiBEUnits'),
         kpiBERevenue: document.getElementById('kpiBERevenue'),
+        subKpiBERev: document.getElementById('subKpiBERev'),
         cardExpectedProfit: document.getElementById('cardExpectedProfit'),
         kpiExpectedProfit: document.getElementById('kpiExpectedProfit'),
         kpiProfitBadge: document.getElementById('kpiProfitBadge'),
         kpiExpQtySub: document.getElementById('kpiExpQtySub'),
+        subKpiExpProfit: document.getElementById('subKpiExpProfit'),
         kpiMoSPct: document.getElementById('kpiMoSPct'),
         kpiMoSUnits: document.getElementById('kpiMoSUnits'),
+        subKpiMoS: document.getElementById('subKpiMoS'),
+        btnBackResume: document.getElementById('btnBackResume'),
 
         subMetricCM: document.getElementById('subMetricCM'),
         subMetricCMRatio: document.getElementById('subMetricCMRatio'),
         subMetricDOL: document.getElementById('subMetricDOL'),
+        subMetricDOLDesc: document.getElementById('subMetricDOLDesc'),
         subMetricBEDays: document.getElementById('subMetricBEDays'),
+        subMetricBEDaysDesc: document.getElementById('subMetricBEDaysDesc'),
 
         // Tabs & Canvas
         cvpCanvas: document.getElementById('cvpCanvas'),
@@ -1928,7 +2310,7 @@
         themeIconLight: document.getElementById('themeIconLight')
       };
 
-      // --- 4. FINANCIAL CALCULATION ENGINE ---
+      // --- 5. FINANCIAL CALCULATION ENGINE ---
       function calculateCVP(P, VC, FC, Q, targetProfit = 0) {
         const unitCM = P - VC;
         const cmr = P > 0 ? unitCM / P : 0;
@@ -1980,8 +2362,143 @@
         };
       }
 
-      // --- 5. RENDER LOGIC ---
+      // --- 6. SWITCH LANGUAGE FUNCTION ---
+      function setLanguage(lang) {
+        if (!i18n[lang]) return;
+        currentLang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-TW' : 'vi';
+
+        // Update active class on buttons
+        el.btnLangVi.classList.toggle('active', lang === 'vi');
+        el.btnLangZh.classList.toggle('active', lang === 'zh');
+
+        const d = i18n[lang];
+
+        // Header & static labels
+        el.pageTitle.textContent = d.pageTitle;
+        el.appSub.textContent = d.appSub;
+        el.lblBackResume.textContent = d.btnBackResume;
+        el.lblBtnReset.textContent = d.btnReset;
+        el.lblBtnPrint.textContent = d.btnPrint;
+        el.lblBtnCopy.textContent = d.btnCopy;
+        el.btnBackResume.title = lang === 'zh' ? '返回履歷首頁' : 'Quay lại trang hồ sơ cá nhân';
+        el.btnReset.title = lang === 'zh' ? '恢復為預設範例數值' : 'Khôi phục mặc định';
+        el.btnPrint.title = lang === 'zh' ? '列印或匯出報表為 PDF' : 'In hoặc Lưu báo cáo PDF';
+        el.btnCopySummary.title = lang === 'zh' ? '複製高階主管財務摘要' : 'Sao chép báo cáo tóm tắt';
+        el.themeToggleBtn.title = lang === 'zh' ? '切換深色/淺色外觀主題' : 'Chuyển chế độ Sáng / Tối';
+        el.presetLabelText.textContent = d.presetLabelText;
+
+        // Presets buttons
+        document.getElementById('presetBtnCoffee').textContent = PRESETS.coffee['name_' + lang];
+        document.getElementById('presetBtnFashion').textContent = PRESETS.fashion['name_' + lang];
+        document.getElementById('presetBtnAgency').textContent = PRESETS.agency['name_' + lang];
+        document.getElementById('presetBtnBakery').textContent = PRESETS.bakery['name_' + lang];
+        document.getElementById('presetBtnCustom').textContent = PRESETS.custom['name_' + lang];
+
+        // Parameter Panel
+        el.paramPanelTitle.textContent = d.paramPanelTitle;
+        el.paramPanelCycle.textContent = d.paramPanelCycle;
+        el.sec1Title.textContent = d.sec1Title;
+        el.lblInputPrice.childNodes[0].textContent = d.lblInputPrice + ' ';
+        el.tipPrice.title = d.tipPrice;
+        el.lblInputExpectedQty.childNodes[0].textContent = d.lblInputExpectedQty + ' ';
+        el.tipQty.title = d.tipQty;
+        el.lblInputTargetProfit.childNodes[0].textContent = d.lblInputTargetProfit + ' ';
+        el.tipTargetProfit.title = d.tipTargetProfit;
+
+        el.sec2Title.textContent = d.sec2Title;
+        el.lblBtnToggleVC.textContent = d.lblBtnToggleVC;
+        el.lblInputUnitVC.childNodes[0].textContent = d.lblInputUnitVC + ' ';
+        el.tipUnitVC.title = d.tipUnitVC;
+        el.btnAddVCItem.textContent = d.btnAddVCItem;
+
+        el.sec3Title.textContent = d.sec3Title;
+        el.lblBtnToggleFC.textContent = d.lblBtnToggleFC;
+        el.lblInputFC.childNodes[0].textContent = d.lblInputFC + ' ';
+        el.tipFC.title = d.tipFC;
+        el.btnAddFCItem.textContent = d.btnAddFCItem;
+
+        // Units suffixes
+        document.querySelectorAll('.unit-suffix-text').forEach(s => s.textContent = d.unitSuffix);
+
+        // KPI labels
+        el.lblKpiBEUnits.textContent = d.lblKpiBEUnits;
+        el.lblKpiBERev.textContent = d.lblKpiBERev;
+        el.subKpiBERev.innerHTML = `<span>${d.subKpiBERev}</span>`;
+        el.lblKpiExpProfit.textContent = d.lblKpiExpProfit;
+        el.lblKpiMoS.textContent = d.lblKpiMoS;
+
+        el.lblSubMetricCM.textContent = d.lblSubMetricCM;
+        el.lblSubMetricDOL.textContent = d.lblSubMetricDOL;
+        el.lblSubMetricBEDays.textContent = d.lblSubMetricBEDays;
+
+        // Tabs
+        el.titleTabChart.textContent = d.titleTabChart;
+        el.titleTabSensitivity.textContent = d.titleTabSensitivity;
+        el.titleTabScenarios.textContent = d.titleTabScenarios;
+        el.titleTabReport.textContent = d.titleTabReport;
+
+        // Legend
+        el.legRevenue.textContent = d.legRevenue;
+        el.legTotalCost.textContent = d.legTotalCost;
+        el.legFixedCost.textContent = d.legFixedCost;
+        el.legBEPoint.textContent = d.legBEPoint;
+        el.legExpQty.textContent = d.legExpQty;
+
+        // Matrix
+        el.matrixHeading.textContent = d.matrixHeading;
+        el.matrixSub.textContent = d.matrixSub;
+        el.lblMatrixAxis.textContent = d.lblMatrixAxis;
+        el.optPriceQty.textContent = d.optPriceQty;
+        el.optPriceVC.textContent = d.optPriceVC;
+        el.optFCQty.textContent = d.optFCQty;
+        el.legendLoss.textContent = d.legendLoss;
+        el.legendNearBE.textContent = d.legendNearBE;
+        el.legendProfit.textContent = d.legendProfit;
+        el.matrixFootnote.textContent = d.matrixFootnote;
+
+        // Scenarios
+        el.scenarioHeading.textContent = d.scenarioHeading;
+        el.lblWIPrice.textContent = d.lblWIPrice;
+        el.lblWIQty.textContent = d.lblWIQty;
+        el.lblWIVC.textContent = d.lblWIVC;
+        el.lblWIFC.textContent = d.lblWIFC;
+        el.lblBtnResetWI.textContent = d.lblBtnResetWI;
+        el.wiImpactHeading.textContent = d.wiImpactHeading;
+        el.lblWINewProfit.textContent = d.lblWINewProfit;
+        el.lblTornadoHeading.textContent = d.lblTornadoHeading;
+        el.tornadoLblPrice.textContent = d.tornadoLblPrice;
+        el.tornadoLblQty.textContent = d.tornadoLblQty;
+        el.tornadoLblVC.textContent = d.tornadoLblVC;
+        el.tornadoLblFC.textContent = d.tornadoLblFC;
+
+        // P&L
+        el.pnlStatementTitle.textContent = d.pnlStatementTitle;
+        el.pnlRowRev.textContent = d.pnlRowRev;
+        el.pnlRowVC.textContent = d.pnlRowVC;
+        el.pnlRowCM.textContent = d.pnlRowCM;
+        el.pnlRowFC.textContent = d.pnlRowFC;
+        el.pnlRowEBIT.textContent = d.pnlRowEBIT;
+        el.pnlRowTarget.innerHTML = `${d.pnlRowTarget} (<span id="pnlTargetProfitText">${formatMoney(appState.targetProfit)}</span>)`;
+        el.diagTitle.textContent = d.diagTitle;
+
+        el.footerBrand.innerHTML = d.footerBrand;
+        el.footerCredit.textContent = d.footerCredit;
+
+        // If items are in the preset list, translate item names
+        const preset = PRESETS[appState.activePreset];
+        if (preset && preset.vcItems && preset.vcItems[lang]) {
+          appState.vcItems = JSON.parse(JSON.stringify(preset.vcItems[lang]));
+          appState.fcItems = JSON.parse(JSON.stringify(preset.fcItems[lang]));
+          renderItemizedLists();
+        }
+
+        renderAll();
+      }
+
+      // --- 7. RENDER LOGIC ---
       function renderAll() {
+        const d = i18n[currentLang];
         const P = appState.price;
         const Q = appState.expectedQty;
         const VC = appState.unitVC;
@@ -1991,59 +2508,83 @@
         const metrics = calculateCVP(P, VC, FC, Q, TP);
 
         // Update Labels & Inputs
-        el.labelVCRatio.textContent = P > 0 ? `${((VC / P) * 100).toFixed(1)}% giá bán` : '0%';
-        el.labelExpectedQty.textContent = `${formatNumber(Q)} sp`;
+        const vcRatioText = currentLang === 'zh' ? `${((VC / P) * 100).toFixed(1)}% 售價` : `${((VC / P) * 100).toFixed(1)}% giá bán`;
+        el.labelVCRatio.textContent = P > 0 ? vcRatioText : '0%';
+        el.labelExpectedQty.textContent = `${formatNumber(Q)} ${d.unitSuffix}`;
         el.kpiExpQtySub.textContent = formatNumber(Q);
 
         // Update KPI Cards
         if (metrics.unitCM <= 0) {
-          el.kpiBEUnits.textContent = 'KHÔNG THỂ';
-          el.kpiBEUnitsPct.textContent = 'Lỗ trên mỗi đơn vị';
-          el.kpiBERevenue.textContent = 'Vô cực';
+          el.kpiBEUnits.textContent = currentLang === 'zh' ? '無法平衡' : 'KHÔNG THỂ';
+          el.subKpiBEUnits.innerHTML = currentLang === 'zh'
+            ? `<span><strong style="color:var(--rose);">每件商品皆虧損</strong></span>`
+            : `<span><strong style="color:var(--rose);">Lỗ trên mỗi đơn vị</strong></span>`;
+          el.kpiBERevenue.textContent = currentLang === 'zh' ? '無窮大' : 'Vô cực';
         } else {
           el.kpiBEUnits.textContent = formatNumber(Math.ceil(metrics.beUnits));
           const pctCap = ((metrics.beUnits / Q) * 100).toFixed(1);
-          el.kpiBEUnitsPct.textContent = `${pctCap}%`;
+          el.subKpiBEUnits.innerHTML = currentLang === 'zh'
+            ? `<span>達到預期銷量的 <strong id="kpiBEUnitsPct">${pctCap}%</strong> 即可保本</span>`
+            : `<span>Đạt hòa vốn tại <strong id="kpiBEUnitsPct">${pctCap}%</strong> kỳ vọng</span>`;
           el.kpiBERevenue.textContent = formatMoney(metrics.beRevenue);
         }
 
         // Profit card
         el.kpiExpectedProfit.textContent = formatMoney(metrics.netProfit);
         if (metrics.netProfit >= 0) {
-          el.kpiProfitBadge.textContent = '+ LÃI RÒNG';
+          el.kpiProfitBadge.textContent = d.badgeProfitPos;
           el.kpiProfitBadge.className = 'badge-status success';
           el.cardExpectedProfit.className = 'kpi-card emerald';
         } else {
-          el.kpiProfitBadge.textContent = '- LỖ HOẠT ĐỘNG';
+          el.kpiProfitBadge.textContent = d.badgeProfitNeg;
           el.kpiProfitBadge.className = 'badge-status danger';
           el.cardExpectedProfit.className = 'kpi-card rose';
         }
+        el.subKpiExpProfit.innerHTML = currentLang === 'zh'
+          ? `<span>基準月銷量 <strong id="kpiExpQtySub">${formatNumber(Q)}</strong> <span class="unit-suffix-text">${d.unitSuffix}</span>/月</span>`
+          : `<span>Tại sản lượng <strong id="kpiExpQtySub">${formatNumber(Q)}</strong> <span class="unit-suffix-text">${d.unitSuffix}</span>/tháng</span>`;
 
         // MoS Card
         if (metrics.mosPct > 0) {
           el.kpiMoSPct.textContent = `${metrics.mosPct.toFixed(1)}%`;
-          el.kpiMoSUnits.textContent = formatNumber(Math.round(metrics.mosUnits));
+          el.subKpiMoS.innerHTML = currentLang === 'zh'
+            ? `<span>安全防衝擊緩衝：<strong id="kpiMoSUnits">${formatNumber(Math.round(metrics.mosUnits))}</strong> <span class="unit-suffix-text">${d.unitSuffix}</span></span>`
+            : `<span>Vùng đệm an toàn: <strong id="kpiMoSUnits">${formatNumber(Math.round(metrics.mosUnits))}</strong> <span class="unit-suffix-text">${d.unitSuffix}</span></span>`;
         } else {
           el.kpiMoSPct.textContent = '0%';
-          el.kpiMoSUnits.textContent = `Thiếu ${formatNumber(Math.abs(Math.round(metrics.mosUnits)))}`;
+          const diffUnits = formatNumber(Math.abs(Math.round(metrics.mosUnits)));
+          el.subKpiMoS.innerHTML = currentLang === 'zh'
+            ? `<span><strong style="color:var(--rose);">尚缺 ${diffUnits}</strong> <span class="unit-suffix-text">${d.unitSuffix}</span> 達到保本</span>`
+            : `<span><strong style="color:var(--rose);">Thiếu ${diffUnits}</strong> <span class="unit-suffix-text">${d.unitSuffix}</span> để hòa vốn</span>`;
         }
 
         // Secondary highlights
         el.subMetricCM.textContent = formatMoney(metrics.unitCM);
-        el.subMetricCMRatio.textContent = `Tỷ lệ Đảm phí: ${(metrics.cmr * 100).toFixed(1)}%`;
+        const cmrLabel = currentLang === 'zh' ? '邊際貢獻率' : 'Tỷ lệ Đảm phí';
+        el.subMetricCMRatio.textContent = `${cmrLabel}: ${(metrics.cmr * 100).toFixed(1)}%`;
         
         if (metrics.dol > 0 && isFinite(metrics.dol)) {
           el.subMetricDOL.textContent = `${metrics.dol.toFixed(2)}x`;
+          el.subMetricDOLDesc.textContent = currentLang === 'zh' 
+            ? `營收成長 10% → 利潤跳升 ${(metrics.dol * 10).toFixed(1)}%` 
+            : `Tăng 10% DT → Lợi nhuận tăng ${(metrics.dol * 10).toFixed(1)}%`;
         } else {
-          el.subMetricDOL.textContent = 'N/A (Đang lỗ)';
+          el.subMetricDOL.textContent = currentLang === 'zh' ? 'N/A (處於虧損區)' : 'N/A (Đang lỗ)';
+          el.subMetricDOLDesc.textContent = currentLang === 'zh' ? '損益兩平後即可啟動槓桿效益' : 'Đạt hòa vốn để kích hoạt đòn bẩy';
         }
 
         if (metrics.beDays <= 30 && metrics.beDays > 0) {
-          el.subMetricBEDays.textContent = `Ngày ${metrics.beDays}`;
+          el.subMetricBEDays.textContent = `${d.dayPrefix} ${metrics.beDays} ${currentLang === 'zh' ? '天' : ''}`;
+          const remainDays = 30 - metrics.beDays;
+          el.subMetricBEDaysDesc.textContent = currentLang === 'zh'
+            ? `後續 ${remainDays} 天皆轉化為純營業淨利`
+            : `${remainDays} ngày còn lại tạo ra lợi nhuận ròng`;
         } else if (metrics.beDays > 30) {
-          el.subMetricBEDays.textContent = `> 30 ngày (Chưa hòa vốn)`;
+          el.subMetricBEDays.textContent = currentLang === 'zh' ? '> 30 天 (未達平衡)' : `> 30 ngày (Chưa hòa vốn)`;
+          el.subMetricBEDaysDesc.textContent = currentLang === 'zh' ? '全月營運尚不足以彌補固定成本' : 'Doanh thu tháng chưa đủ bù định phí';
         } else {
-          el.subMetricBEDays.textContent = `Chưa xác định`;
+          el.subMetricBEDays.textContent = currentLang === 'zh' ? '未定義' : `Chưa xác định`;
+          el.subMetricBEDaysDesc.textContent = '';
         }
 
         // Render Active Views
@@ -2053,15 +2594,13 @@
         renderReportAndAdvisory(metrics);
       }
 
-      // --- 6. CVP INTERACTIVE CHART (PURE HTML5 CANVAS) ---
-      let chartHoverX = null;
-
+      // --- 8. CVP INTERACTIVE CHART ---
       function renderCVPChart(metrics) {
         const canvas = el.cvpCanvas;
         const ctx = canvas.getContext('2d');
         const dpr = window.devicePixelRatio || 1;
+        const d = i18n[currentLang];
 
-        // Resize with devicePixelRatio for ultra-sharp Retina rendering
         const rect = canvas.getBoundingClientRect();
         canvas.width = rect.width * dpr;
         canvas.height = rect.height * dpr;
@@ -2076,7 +2615,6 @@
 
         ctx.clearRect(0, 0, width, height);
 
-        // Max ranges on X and Y axes
         const beU = isFinite(metrics.beUnits) ? metrics.beUnits : metrics.Q;
         const maxUnits = Math.max(metrics.Q * 1.5, beU * 1.6, 100);
         const maxMoney = Math.max(maxUnits * metrics.P, metrics.FC * 2.2, 100000);
@@ -2103,7 +2641,6 @@
           ctx.lineTo(x, padding.top + plotHeight);
           ctx.stroke();
 
-          // Label
           ctx.fillStyle = '#6B7280';
           ctx.font = '10px JetBrains Mono, monospace';
           ctx.textAlign = 'center';
@@ -2120,7 +2657,6 @@
           ctx.lineTo(padding.left + plotWidth, y);
           ctx.stroke();
 
-          // Label
           ctx.fillStyle = '#6B7280';
           ctx.font = '10px JetBrains Mono, monospace';
           ctx.textAlign = 'right';
@@ -2128,12 +2664,12 @@
           ctx.fillText(shortLabel, padding.left - 10, y + 3);
         }
 
-        // Loss / Profit shaded polygon areas
+        // Loss / Profit polygons
         if (isFinite(metrics.beUnits) && metrics.beUnits > 0 && metrics.beUnits < maxUnits) {
           const beX = getX(metrics.beUnits);
           const beY = getY(metrics.beRevenue);
 
-          // Loss polygon (from 0 to BE point)
+          // Loss polygon
           ctx.fillStyle = 'rgba(244, 63, 94, 0.08)';
           ctx.beginPath();
           ctx.moveTo(getX(0), getY(0));
@@ -2142,7 +2678,7 @@
           ctx.closePath();
           ctx.fill();
 
-          // Profit polygon (from BE point to maxUnits)
+          // Profit polygon
           ctx.fillStyle = 'rgba(16, 185, 129, 0.08)';
           ctx.beginPath();
           ctx.moveTo(beX, beY);
@@ -2152,7 +2688,7 @@
           ctx.fill();
         }
 
-        // 1. Line: Fixed Costs (Horizontal line)
+        // 1. Line: Fixed Costs
         ctx.beginPath();
         ctx.strokeStyle = '#6B7280';
         ctx.setLineDash([6, 6]);
@@ -2162,7 +2698,7 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // 2. Line: Total Costs = FC + VC * Q
+        // 2. Line: Total Costs
         ctx.beginPath();
         ctx.strokeStyle = '#F43F5E';
         ctx.lineWidth = 2.5;
@@ -2170,7 +2706,7 @@
         ctx.lineTo(getX(maxUnits), getY(metrics.FC + maxUnits * metrics.VC));
         ctx.stroke();
 
-        // 3. Line: Total Revenue = P * Q
+        // 3. Line: Total Revenue
         ctx.beginPath();
         ctx.strokeStyle = '#10B981';
         ctx.lineWidth = 3;
@@ -2178,7 +2714,7 @@
         ctx.lineTo(getX(maxUnits), getY(maxUnits * metrics.P));
         ctx.stroke();
 
-        // 4. Expected Quantity Vertical Line
+        // 4. Expected Quantity Line
         const expX = getX(metrics.Q);
         ctx.beginPath();
         ctx.strokeStyle = '#F59E0B';
@@ -2189,49 +2725,46 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Dot for Expected Revenue & Expected Cost
         ctx.fillStyle = '#F59E0B';
         ctx.beginPath();
         ctx.arc(expX, getY(metrics.expectedRevenue), 5, 0, Math.PI * 2);
         ctx.fill();
 
-        // 5. Break-Even Intersection Dot (Pulse Radar)
+        // 5. Break-Even Intersection Dot
         if (isFinite(metrics.beUnits) && metrics.beUnits > 0 && metrics.beUnits <= maxUnits) {
           const beX = getX(metrics.beUnits);
           const beY = getY(metrics.beRevenue);
 
-          // Outer pulsing ring
           ctx.fillStyle = 'rgba(99, 102, 241, 0.25)';
           ctx.beginPath();
           ctx.arc(beX, beY, 14, 0, Math.PI * 2);
           ctx.fill();
 
-          // Inner solid dot
           ctx.fillStyle = '#6366F1';
           ctx.beginPath();
           ctx.arc(beX, beY, 6, 0, Math.PI * 2);
           ctx.fill();
 
-          // Label callout
           ctx.fillStyle = document.documentElement.getAttribute('data-theme') === 'light' ? '#1E293B' : '#F8FAFC';
-          ctx.font = 'bold 11px Plus Jakarta Sans, sans-serif';
+          ctx.font = 'bold 11px Plus Jakarta Sans, "Noto Sans TC", sans-serif';
           ctx.textAlign = 'left';
-          ctx.fillText(`Hòa Vốn: ${formatNumber(Math.ceil(metrics.beUnits))} sp`, beX + 10, beY - 8);
+          ctx.fillText(`${d.chartCalloutBE}: ${formatNumber(Math.ceil(metrics.beUnits))} ${d.unitSuffix}`, beX + 10, beY - 8);
         }
 
-        // Draw Axes Labels
+        // Axes Labels
         ctx.fillStyle = '#9CA3AF';
-        ctx.font = '600 11px Plus Jakarta Sans, sans-serif';
+        ctx.font = '600 11px Plus Jakarta Sans, "Noto Sans TC", sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText('Doanh thu & Chi phí (' + CURRENCIES[currentCurrency].name + ')', padding.left + plotWidth, padding.top - 12);
+        ctx.fillText(`${d.chartAxisY} (${CURRENCIES[currentCurrency].name})`, padding.left + plotWidth, padding.top - 12);
         ctx.textAlign = 'left';
-        ctx.fillText('Sản lượng (Sản phẩm / Đơn hàng)', padding.left, padding.top + plotHeight + 35);
+        ctx.fillText(d.chartAxisX, padding.left, padding.top + plotHeight + 35);
       }
 
-      // --- 7. SENSITIVITY MATRIX RENDERER ---
+      // --- 9. SENSITIVITY MATRIX RENDERER ---
       function renderSensitivityMatrix(metrics) {
         const table = el.sensitivityTable;
         table.innerHTML = '';
+        const d = i18n[currentLang];
 
         const mode = appState.matrixMode;
         const P = appState.price;
@@ -2239,17 +2772,15 @@
         const VC = appState.unitVC;
         const FC = appState.fixedCosts;
 
-        // Steps in %
         const colSteps = [-20, -10, -5, 0, 5, 10, 20];
         const rowSteps = [-30, -20, -10, 0, 10, 20, 30];
 
-        // Header Row
         const thead = document.createElement('thead');
         const headerRow = document.createElement('tr');
 
-        let cornerText = 'Sản lượng \\ Giá bán';
-        if (mode === 'price_vc') cornerText = 'Biến phí \\ Giá bán';
-        if (mode === 'fc_qty') cornerText = 'Định phí \\ Sản lượng';
+        let cornerText = d.matrixCornerPriceQty;
+        if (mode === 'price_vc') cornerText = d.matrixCornerPriceVC;
+        if (mode === 'fc_qty') cornerText = d.matrixCornerFCQty;
 
         const cornerTh = document.createElement('th');
         cornerTh.className = 'axis-corner';
@@ -2264,7 +2795,7 @@
             colValText = `${colPct >= 0 ? '+' : ''}${colPct}%\n(${formatMoney(colVal)})`;
           } else {
             const colVal = Math.round(Q * (1 + colPct / 100));
-            colValText = `${colPct >= 0 ? '+' : ''}${colPct}%\n(${formatNumber(colVal)} sp)`;
+            colValText = `${colPct >= 0 ? '+' : ''}${colPct}%\n(${formatNumber(colVal)} ${d.unitSuffix})`;
           }
           th.textContent = colValText;
           if (colPct === 0) th.style.color = 'var(--primary)';
@@ -2273,18 +2804,16 @@
         thead.appendChild(headerRow);
         table.appendChild(thead);
 
-        // Body Rows
         const tbody = document.createElement('tbody');
 
         rowSteps.forEach(rowPct => {
           const tr = document.createElement('tr');
 
-          // Row header
           const thRow = document.createElement('th');
           let rowValText = '';
           if (mode === 'price_qty') {
             const rowVal = Math.round(Q * (1 + rowPct / 100));
-            rowValText = `${rowPct >= 0 ? '+' : ''}${rowPct}% (${formatNumber(rowVal)} sp)`;
+            rowValText = `${rowPct >= 0 ? '+' : ''}${rowPct}% (${formatNumber(rowVal)} ${d.unitSuffix})`;
           } else if (mode === 'price_vc') {
             const rowVal = VC * (1 + rowPct / 100);
             rowValText = `${rowPct >= 0 ? '+' : ''}${rowPct}% (${formatMoney(rowVal)})`;
@@ -2296,10 +2825,10 @@
           if (rowPct === 0) thRow.style.color = 'var(--primary)';
           tr.appendChild(thRow);
 
-          // Cells
           colSteps.forEach(colPct => {
             const td = document.createElement('td');
             td.className = 'sensitivity-cell';
+            td.setAttribute('data-base-tag', d.baseTag);
 
             let cellP = P;
             let cellQ = Q;
@@ -2320,12 +2849,10 @@
             const cellProfit = (cellP - cellVC) * cellQ - cellFC;
             td.textContent = formatMoney(cellProfit);
 
-            // Base case cell marker
             if (colPct === 0 && rowPct === 0) {
               td.classList.add('base-case');
             }
 
-            // Heatmap coloring
             if (cellProfit > 0) {
               const intensity = Math.min(cellProfit / (metrics.expectedRevenue || 1), 0.7);
               td.style.backgroundColor = `rgba(16, 185, 129, ${0.12 + intensity * 0.6})`;
@@ -2339,7 +2866,6 @@
               td.style.color = '#F59E0B';
             }
 
-            // Click cell to apply scenario
             td.addEventListener('click', () => {
               appState.price = Math.round(cellP);
               appState.expectedQty = Math.round(cellQ);
@@ -2347,7 +2873,7 @@
               appState.fixedCosts = Math.round(cellFC);
               syncInputFieldsFromState();
               renderAll();
-              showToast(`Đã nạp kịch bản: Lợi nhuận ${formatMoney(cellProfit)}`);
+              showToast(`${d.toastAppliedScenario}: ${formatMoney(cellProfit)}`);
             });
 
             tr.appendChild(td);
@@ -2359,8 +2885,9 @@
         table.appendChild(tbody);
       }
 
-      // --- 8. WHAT-IF & TORNADO ANALYSIS ---
+      // --- 10. WHAT-IF & TORNADO ANALYSIS ---
       function renderWhatIfScenarios(metrics) {
+        const d = i18n[currentLang];
         const pMod = parseInt(el.sliderWIPrice.value, 10);
         const qMod = parseInt(el.sliderWIQty.value, 10);
         const vcMod = parseInt(el.sliderWIVC.value, 10);
@@ -2377,7 +2904,7 @@
         const newFC = appState.fixedCosts * (1 + fcMod / 100);
 
         el.wiPriceResult.textContent = formatMoney(newP);
-        el.wiQtyResult.textContent = `${formatNumber(newQ)} sp`;
+        el.wiQtyResult.textContent = `${formatNumber(newQ)} ${d.unitSuffix}`;
         el.wiVCResult.textContent = formatMoney(newVC);
         el.wiFCResult.textContent = formatMoney(newFC);
 
@@ -2387,35 +2914,30 @@
 
         const delta = newProfit - metrics.netProfit;
         const deltaPct = metrics.netProfit !== 0 ? (delta / Math.abs(metrics.netProfit)) * 100 : 0;
-        el.wiProfitDelta.textContent = `Chênh lệch: ${delta >= 0 ? '+' : ''}${formatMoney(delta)} (${deltaPct >= 0 ? '+' : ''}${deltaPct.toFixed(1)}%)`;
+        const diffLabel = currentLang === 'zh' ? '淨利差額' : 'Chênh lệch';
+        el.wiProfitDelta.textContent = `${diffLabel}: ${delta >= 0 ? '+' : ''}${formatMoney(delta)} (${deltaPct >= 0 ? '+' : ''}${deltaPct.toFixed(1)}%)`;
         el.wiProfitDelta.style.color = delta >= 0 ? 'var(--emerald)' : 'var(--rose)';
 
-        // Tornado impact calculation (+10% on each factor individually)
+        // Tornado impact (+10% on each factor individually)
         const baseProfit = metrics.netProfit || 1;
         
-        // Impact of +10% Price
         const profitP10 = (appState.price * 1.1 - appState.unitVC) * appState.expectedQty - appState.fixedCosts;
         const pctDeltaP = ((profitP10 - baseProfit) / Math.abs(baseProfit)) * 100;
 
-        // Impact of +10% Volume
         const profitQ10 = (appState.price - appState.unitVC) * (appState.expectedQty * 1.1) - appState.fixedCosts;
         const pctDeltaQ = ((profitQ10 - baseProfit) / Math.abs(baseProfit)) * 100;
 
-        // Impact of +10% VC (negative)
         const profitVC10 = (appState.price - appState.unitVC * 1.1) * appState.expectedQty - appState.fixedCosts;
         const pctDeltaVC = ((profitVC10 - baseProfit) / Math.abs(baseProfit)) * 100;
 
-        // Impact of +10% FC (negative)
         const profitFC10 = (appState.price - appState.unitVC) * appState.expectedQty - (appState.fixedCosts * 1.1);
         const pctDeltaFC = ((profitFC10 - baseProfit) / Math.abs(baseProfit)) * 100;
 
-        // Render Tornado texts
         el.tornadoRankPrice.textContent = `${pctDeltaP >= 0 ? '+' : ''}${pctDeltaP.toFixed(1)}%`;
         el.tornadoRankQty.textContent = `${pctDeltaQ >= 0 ? '+' : ''}${pctDeltaQ.toFixed(1)}%`;
         el.tornadoRankVC.textContent = `${pctDeltaVC.toFixed(1)}%`;
         el.tornadoRankFC.textContent = `${pctDeltaFC.toFixed(1)}%`;
 
-        // Scale bar widths
         const maxImpact = Math.max(Math.abs(pctDeltaP), Math.abs(pctDeltaQ), Math.abs(pctDeltaVC), Math.abs(pctDeltaFC), 1);
         el.tornadoFillPriceRight.style.width = `${Math.min((Math.abs(pctDeltaP) / maxImpact) * 50, 50)}%`;
         el.tornadoFillPriceLeft.style.width = '0%';
@@ -2430,9 +2952,10 @@
         el.tornadoFillFCRight.style.width = '0%';
       }
 
-      // --- 9. EXECUTIVE REPORT & ADVISORY ---
+      // --- 11. EXECUTIVE REPORT & ADVISORY ---
       function renderReportAndAdvisory(metrics) {
-        // P&L Statement
+        const d = i18n[currentLang];
+
         el.pnlRevenue.textContent = formatMoney(metrics.expectedRevenue);
         el.pnlTotalVC.textContent = `(${formatMoney(metrics.totalVC)})`;
         el.pnlTotalCM.textContent = formatMoney(metrics.totalCM);
@@ -2440,13 +2963,19 @@
         el.pnlEBIT.textContent = formatMoney(metrics.netProfit);
         el.pnlEBIT.style.color = metrics.netProfit >= 0 ? 'var(--emerald)' : 'var(--rose)';
 
-        el.pnlTargetProfitText.textContent = formatMoney(appState.targetProfit);
-        el.pnlTargetQty.textContent = `${formatNumber(metrics.targetUnits)} sản phẩm`;
+        el.pnlRowTarget.innerHTML = `${d.pnlRowTarget} (<span id="pnlTargetProfitText">${formatMoney(appState.targetProfit)}</span>)`;
+        el.pnlTargetQty.textContent = `${formatNumber(metrics.targetUnits)} ${d.unitSuffix}`;
 
         // Diagnostics 1: Margin of Safety
         let mosStatusHtml = '';
         if (metrics.mosPct >= 35) {
-          mosStatusHtml = `
+          mosStatusHtml = currentLang === 'zh' ? `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:700; color:var(--emerald);">✓ 安全邊際充沛穩健 (${metrics.mosPct.toFixed(1)}%)</span>
+              <span class="badge-status success">低風險</span>
+            </div>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">營業額最高可承受 ${metrics.mosPct.toFixed(1)}% 的市場衰退衝擊，仍可保持不陷入虧損。</p>
+          ` : `
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span style="font-weight:700; color:var(--emerald);">✓ Biên an toàn vững chắc (${metrics.mosPct.toFixed(1)}%)</span>
               <span class="badge-status success">An toàn cao</span>
@@ -2454,7 +2983,13 @@
             <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Doanh số có thể giảm tối đa ${metrics.mosPct.toFixed(1)}% trước khi doanh nghiệp bắt đầu chạm ngưỡng thua lỗ.</p>
           `;
         } else if (metrics.mosPct > 15) {
-          mosStatusHtml = `
+          mosStatusHtml = currentLang === 'zh' ? `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:700; color:var(--amber);">⚠ 安全邊際中等 (${metrics.mosPct.toFixed(1)}%)</span>
+              <span class="badge-status warning">需審慎</span>
+            </div>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">目前具備基本防守緩衝，但若市場需求微幅下滑或成本上揚，將迅速侵蝕淨利潤。</p>
+          ` : `
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span style="font-weight:700; color:var(--amber);">⚠ Biên an toàn trung bình (${metrics.mosPct.toFixed(1)}%)</span>
               <span class="badge-status warning">Thận trọng</span>
@@ -2462,7 +2997,13 @@
             <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Doanh nghiệp có vùng đệm nhưng khá nhạy cảm nếu thị trường giảm sút hoặc có biến động chi phí phát sinh.</p>
           `;
         } else {
-          mosStatusHtml = `
+          mosStatusHtml = currentLang === 'zh' ? `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:700; color:var(--rose);">✗ 營運高風險警戒 (${metrics.mosPct.toFixed(1)}%)</span>
+              <span class="badge-status danger">高風險</span>
+            </div>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">目前銷售極為貼近甚至低於損益兩平點！只要訂單稍有延誤或衰退將立即造成實質虧損。</p>
+          ` : `
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span style="font-weight:700; color:var(--rose);">✗ Cảnh báo rủi ro cao (${metrics.mosPct.toFixed(1)}%)</span>
               <span class="badge-status danger">Nguy hiểm</span>
@@ -2475,21 +3016,36 @@
         // Diagnostics 2: Operating Leverage
         let dolHtml = '';
         if (metrics.dol > 3.5) {
-          dolHtml = `
+          dolHtml = currentLang === 'zh' ? `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:700; color:var(--cyan);">高營業槓桿特性 (DOL = ${metrics.dol.toFixed(2)}x)</span>
+            </div>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">固定成本在總支出中佔比較高。營收擴張時獲利將成倍爆發，但景氣下行時虧損擴大速度亦極為顯著。</p>
+          ` : `
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span style="font-weight:700; color:var(--cyan);">Đòn bẩy hoạt động cao (DOL = ${metrics.dol.toFixed(2)}x)</span>
             </div>
             <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Định phí chiếm tỷ trọng lớn trong tổng chi phí. Lợi nhuận tăng vọt khi doanh thu tăng, nhưng nguy cơ lỗ nặng nếu doanh số giảm.</p>
           `;
         } else if (metrics.dol > 0) {
-          dolHtml = `
+          dolHtml = currentLang === 'zh' ? `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:700; color:var(--emerald);">均衡型營業結構 (DOL = ${metrics.dol.toFixed(2)}x)</span>
+            </div>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">固定成本與變動成本比重配置健康，經營抗風險彈性優良。</p>
+          ` : `
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span style="font-weight:700; color:var(--emerald);">Đòn bẩy cân bằng (DOL = ${metrics.dol.toFixed(2)}x)</span>
             </div>
             <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Cơ cấu chi phí linh hoạt giữa định phí và biến phí, rủi ro đòn bẩy ở mức kiểm soát tốt.</p>
           `;
         } else {
-          dolHtml = `
+          dolHtml = currentLang === 'zh' ? `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:700; color:var(--rose);">暫無槓桿乘數 (目前落入虧損區間)</span>
+            </div>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">首要任務為推升銷量突破兩平門檻 ${formatNumber(Math.ceil(metrics.beUnits))} ${d.unitSuffix}，以啟動獲利正向循環。</p>
+          ` : `
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span style="font-weight:700; color:var(--rose);">Không xác định (Đang trong vùng lỗ)</span>
             </div>
@@ -2499,44 +3055,65 @@
         el.diagnosticDOL.innerHTML = dolHtml;
 
         // Diagnostics 3: Contribution Margin Ratio
+        const cmrTitle = currentLang === 'zh' ? `邊際貢獻率: ${(metrics.cmr * 100).toFixed(1)}%` : `Tỷ lệ Đảm phí: ${(metrics.cmr * 100).toFixed(1)}%`;
+        const cmrDesc = currentLang === 'zh' 
+          ? `每創造 100 元營業額，可保留 ${(metrics.cmr * 100).toFixed(1)} 元用於吸收固定經常開銷並轉換為淨利潤。`
+          : `Mỗi 100 đồng doanh thu mang về ${(metrics.cmr * 100).toFixed(1)} đồng để bù đắp định phí và tạo ra lợi nhuận ròng.`;
         el.diagnosticCMR.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-weight:700; color:var(--text-main);">Tỷ lệ Đảm phí: ${(metrics.cmr * 100).toFixed(1)}%</span>
-            <span style="font-size:0.8rem; font-family:var(--font-mono); color:var(--primary); font-weight:700;">${formatMoney(metrics.unitCM)}/sp</span>
+            <span style="font-weight:700; color:var(--text-main);">${cmrTitle}</span>
+            <span style="font-size:0.8rem; font-family:var(--font-mono); color:var(--primary); font-weight:700;">${formatMoney(metrics.unitCM)}/${d.unitSuffix}</span>
           </div>
-          <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Mỗi 100 đồng doanh thu mang về ${(metrics.cmr * 100).toFixed(1)} đồng để bù đắp định phí và tạo ra lợi nhuận ròng.</p>
+          <p style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">${cmrDesc}</p>
         `;
 
         // 4 Strategic Action Cards
         const cmrPct = metrics.cmr * 100;
         let pricingAdvice = '';
-        if (cmrPct < 35) {
-          pricingAdvice = 'Biên lãi gộp mỏng (< 35%). Xem xét tăng giá bán 5-8% hoặc đóng gói dạng Combo/Upsell để nâng giá trị đơn hàng trung bình (AOV).';
-        } else {
-          pricingAdvice = 'Biên lãi gộp lành mạnh. Có thể xem xét chiết khấu theo số lượng (Volume discount) để kích cầu tăng sản lượng mà vẫn tối ưu lợi nhuận.';
-        }
-
         let vcAdvice = '';
-        if (metrics.VC / metrics.P > 0.6) {
-          vcAdvice = 'Biến phí đang chiếm trên 60% doanh số! Ưu tiên đàm phán lại giá nguyên vật liệu sỉ, tối ưu bao bì đóng gói và rà soát chi phí hoa hồng sàn.';
-        } else {
-          vcAdvice = 'Tỷ trọng biến phí trong tầm kiểm soát. Duy trì kiểm soát hao hụt kho hàng và kiểm tra hợp đồng nhà cung ứng định kỳ.';
-        }
-
         let fcAdvice = '';
-        if (metrics.FC > metrics.expectedRevenue * 0.45) {
-          fcAdvice = 'Định phí quá nặng nề! Cân nhắc chuyển đổi một phần lương cố định sang hoa hồng hiệu suất (KPI) hoặc đàm phán lại tiền thuê mặt bằng.';
+        let growthAdvice = '';
+
+        if (currentLang === 'zh') {
+          pricingAdvice = cmrPct < 35 
+            ? '產品毛利偏薄 (< 35%)。建議評估微調售價 5-8%，或透過組合套餐 (Combo/Bundle) 及加價購提高平均客單價 (AOV)。' 
+            : '產品邊際利潤表現良好。可考慮針對大量採購實施階梯量販折扣，藉由擴大銷售總量放大淨獲利規模。';
+
+          vcAdvice = (metrics.VC / metrics.P > 0.6)
+            ? '變動成本佔營業額超過 60%！建議重新洽談供應商批發原料底價、簡化外包耗材規格並嚴格審視平台抽成。'
+            : '變動成本結構在健康掌控內。建議維持倉儲進銷存盤點（避免過期耗損）並建立定期供應鏈比價機制。';
+
+          fcAdvice = (metrics.FC > metrics.expectedRevenue * 0.45)
+            ? '固定開銷偏沉重！建議評估將部分固定薪資轉化為業績績效獎金 (KPI Bonus)，或重新洽商門市店面續約租金。'
+            : '固定成本精簡精準。當事業進入擴張期時，可適度提高品牌廣告推廣預算或擴增關鍵職能人力。';
+
+          growthAdvice = `每日至少需維持銷售 <strong>${Math.ceil(metrics.beUnits / 30)} 件</strong> 即可確保不虧本。設定每日目標為 <strong>${Math.ceil(metrics.targetUnits / 30)} 件</strong> 即可如期達成當月利潤目標。`;
         } else {
-          fcAdvice = 'Định phí gọn gàng. Có thể mở rộng tuyển dụng hoặc tăng ngân sách marketing thương hiệu khi bắt đầu bước vào chu kỳ tăng trưởng.';
+          pricingAdvice = cmrPct < 35 
+            ? 'Biên lãi gộp mỏng (< 35%). Xem xét tăng giá bán 5-8% hoặc đóng gói dạng Combo/Upsell để nâng giá trị đơn hàng trung bình (AOV).' 
+            : 'Biên lãi gộp lành mạnh. Có thể xem xét chiết khấu theo số lượng (Volume discount) để kích cầu tăng sản lượng mà vẫn tối ưu lợi nhuận.';
+
+          vcAdvice = (metrics.VC / metrics.P > 0.6)
+            ? 'Biến phí đang chiếm trên 60% doanh số! Ưu tiên đàm phán lại giá nguyên vật liệu sỉ, tối ưu bao bì đóng gói và rà soát chi phí hoa hồng sàn.'
+            : 'Tỷ trọng biến phí trong tầm kiểm soát. Duy trì kiểm soát hao hụt kho hàng và kiểm tra hợp đồng nhà cung ứng định kỳ.';
+
+          fcAdvice = (metrics.FC > metrics.expectedRevenue * 0.45)
+            ? 'Định phí quá nặng nề! Cân nhắc chuyển đổi một phần lương cố định sang hoa hồng hiệu suất (KPI) hoặc đàm phán lại tiền thuê mặt bằng.'
+            : 'Định phí gọn gàng. Có thể mở rộng tuyển dụng hoặc tăng ngân sách marketing thương hiệu khi bắt đầu bước vào chu kỳ tăng trưởng.';
+
+          growthAdvice = `Cần duy trì tối thiểu <strong>${Math.ceil(metrics.beUnits / 30)} đơn/ngày</strong> để đảm bảo không lỗ. Đặt mục tiêu đạt <strong>${Math.ceil(metrics.targetUnits / 30)} đơn/ngày</strong> để hoàn thành mục tiêu lợi nhuận tháng.`;
         }
 
-        let growthAdvice = `Cần duy trì tối thiểu <strong>${Math.ceil(metrics.beUnits / 30)} đơn/ngày</strong> để đảm bảo không lỗ. Đặt mục tiêu đạt <strong>${Math.ceil(metrics.targetUnits / 30)} đơn/ngày</strong> để hoàn thành mục tiêu lợi nhuận tháng.`;
+        const h1 = currentLang === 'zh' ? '1. 定價策略優化 (Pricing)' : '1. Chiến Lược Giá Bán (Pricing)';
+        const h2 = currentLang === 'zh' ? '2. 變動成本控管 (Variable Cost)' : '2. Kiểm Soát Biến Phí (VC)';
+        const h3 = currentLang === 'zh' ? '3. 固定支出精實 (Fixed Cost)' : '3. Tối Ưu Định Phí (Fixed Costs)';
+        const h4 = currentLang === 'zh' ? '4. 每日營運指標 (Daily Target)' : '4. Chỉ Tiêu Vận Hành (Daily Target)';
 
         el.strategicAdvisoryContainer.innerHTML = `
           <div class="advisory-card">
             <h4>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              1. Chiến Lược Giá Bán (Pricing)
+              ${h1}
             </h4>
             <p>${pricingAdvice}</p>
           </div>
@@ -2544,7 +3121,7 @@
           <div class="advisory-card">
             <h4>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2.2"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
-              2. Kiểm Soát Biến Phí (VC)
+              ${h2}
             </h4>
             <p>${vcAdvice}</p>
           </div>
@@ -2552,7 +3129,7 @@
           <div class="advisory-card">
             <h4>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--rose)" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
-              3. Tối Ưu Định Phí (Fixed Costs)
+              ${h3}
             </h4>
             <p>${fcAdvice}</p>
           </div>
@@ -2560,22 +3137,21 @@
           <div class="advisory-card">
             <h4>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-              4. Chỉ Tiêu Vận Hành (Daily Target)
+              ${h4}
             </h4>
             <p>${growthAdvice}</p>
           </div>
         `;
       }
 
-      // --- 10. ITEM BREAKDOWN LISTS (VC & FC) ---
+      // --- 12. ITEM BREAKDOWN LISTS ---
       function renderItemizedLists() {
-        // VC List
         el.vcItemsContainer.innerHTML = '';
         appState.vcItems.forEach((item, index) => {
           const row = document.createElement('div');
           row.className = 'cost-item-row';
           row.innerHTML = `
-            <input type="text" class="input-item-name" value="${item.name}" placeholder="Tên biến phí">
+            <input type="text" class="input-item-name" value="${item.name}" placeholder="${currentLang === 'zh' ? '成本項目名稱' : 'Tên biến phí'}">
             <input type="text" class="input-item-val" value="${formatNumber(item.value)}">
             <button class="btn-del-item" title="Xóa dòng">&times;</button>
           `;
@@ -2604,13 +3180,12 @@
           el.vcItemsContainer.appendChild(row);
         });
 
-        // FC List
         el.fcItemsContainer.innerHTML = '';
         appState.fcItems.forEach((item, index) => {
           const row = document.createElement('div');
           row.className = 'cost-item-row';
           row.innerHTML = `
-            <input type="text" class="input-item-name" value="${item.name}" placeholder="Tên định phí">
+            <input type="text" class="input-item-name" value="${item.name}" placeholder="${currentLang === 'zh' ? '固定費用名稱' : 'Tên định phí'}">
             <input type="text" class="input-item-val" value="${formatNumber(item.value)}">
             <button class="btn-del-item" title="Xóa dòng">&times;</button>
           `;
@@ -2664,8 +3239,12 @@
         renderItemizedLists();
       }
 
-      // --- 11. EVENT LISTENERS ---
+      // --- 13. EVENT LISTENERS ---
       function setupEventListeners() {
+        // Language switcher buttons
+        el.btnLangVi.addEventListener('click', () => setLanguage('vi'));
+        el.btnLangZh.addEventListener('click', () => setLanguage('zh'));
+
         // Form inputs
         el.inputPrice.addEventListener('input', (e) => {
           const val = parseFormattedInput(e.target.value);
@@ -2716,7 +3295,7 @@
         });
 
         el.btnAddVCItem.addEventListener('click', () => {
-          appState.vcItems.push({ name: 'Khoản chi phí mới', value: 0 });
+          appState.vcItems.push({ name: currentLang === 'zh' ? '新成本項目' : 'Khoản chi phí mới', value: 0 });
           renderItemizedLists();
         });
 
@@ -2725,7 +3304,7 @@
         });
 
         el.btnAddFCItem.addEventListener('click', () => {
-          appState.fcItems.push({ name: 'Định phí mới', value: 0 });
+          appState.fcItems.push({ name: currentLang === 'zh' ? '新固定項目' : 'Định phí mới', value: 0 });
           renderItemizedLists();
         });
 
@@ -2736,7 +3315,7 @@
           el.currencySymbols.forEach(s => s.textContent = curr.symbol);
           el.currencyTags.forEach(t => t.textContent = curr.name);
           renderAll();
-          showToast(`Đã đổi đơn vị tiền tệ: ${curr.name}`);
+          showToast(currentLang === 'zh' ? `已切換幣別為：${curr.name}` : `Đã đổi đơn vị tiền tệ: ${curr.name}`);
         });
 
         // Presets Buttons
@@ -2745,6 +3324,7 @@
             document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             const key = btn.getAttribute('data-preset');
+            appState.activePreset = key;
             const preset = PRESETS[key];
             if (preset) {
               appState.price = preset.price;
@@ -2752,11 +3332,12 @@
               appState.targetProfit = preset.targetProfit;
               appState.unitVC = preset.vc;
               appState.fixedCosts = preset.fc;
-              appState.vcItems = JSON.parse(JSON.stringify(preset.vcItems));
-              appState.fcItems = JSON.parse(JSON.stringify(preset.fcItems));
+              appState.vcItems = JSON.parse(JSON.stringify(preset.vcItems[currentLang] || preset.vcItems.vi));
+              appState.fcItems = JSON.parse(JSON.stringify(preset.fcItems[currentLang] || preset.fcItems.vi));
               syncInputFieldsFromState();
               renderAll();
-              showToast(`Đã áp dụng mẫu: ${preset.name}`);
+              const pName = preset['name_' + currentLang] || preset.name_vi;
+              showToast(`${i18n[currentLang].toastLoadedPreset}: ${pName}`);
             }
           });
         });
@@ -2795,22 +3376,23 @@
           el.sliderWIVC.value = 0;
           el.sliderWIFC.value = 0;
           renderWhatIfScenarios(calculateCVP(appState.price, appState.unitVC, appState.fixedCosts, appState.expectedQty, appState.targetProfit));
-          showToast('Đã đặt lại kịch bản về 0%');
+          showToast(currentLang === 'zh' ? '情境模擬已全部歸零' : 'Đã đặt lại kịch bản về 0%');
         });
 
         // Reset All
         el.btnReset.addEventListener('click', () => {
           const preset = PRESETS.coffee;
+          appState.activePreset = 'coffee';
           appState.price = preset.price;
           appState.expectedQty = preset.expectedQty;
           appState.targetProfit = preset.targetProfit;
           appState.unitVC = preset.vc;
           appState.fixedCosts = preset.fc;
-          appState.vcItems = JSON.parse(JSON.stringify(preset.vcItems));
-          appState.fcItems = JSON.parse(JSON.stringify(preset.fcItems));
+          appState.vcItems = JSON.parse(JSON.stringify(preset.vcItems[currentLang] || preset.vcItems.vi));
+          appState.fcItems = JSON.parse(JSON.stringify(preset.fcItems[currentLang] || preset.fcItems.vi));
           syncInputFieldsFromState();
           renderAll();
-          showToast('Đã khôi phục dữ liệu ban đầu');
+          showToast(i18n[currentLang].toastReset);
         });
 
         // Print / Export PDF
@@ -2821,7 +3403,32 @@
         // Copy Summary to Clipboard
         el.btnCopySummary.addEventListener('click', () => {
           const m = calculateCVP(appState.price, appState.unitVC, appState.fixedCosts, appState.expectedQty, appState.targetProfit);
-          const summaryText = `📊 BÁO CÁO PHÂN TÍCH ĐIỂM HÒA VỐN & ĐỘ NHẠY LỢI NHUẬN (B-EVEN PRO)
+          const d = i18n[currentLang];
+          let summaryText = '';
+
+          if (currentLang === 'zh') {
+            summaryText = `📊 B-EVEN PRO 商業損益平衡點 (CVP) 與利潤敏感度財務報表
+--------------------------------------------------
+一、核心營運參數：
+• 平均銷售單價 (P)：${formatMoney(m.P)}
+• 單位變動成本 (VC)：${formatMoney(m.VC)} (佔售價 ${((m.VC / m.P) * 100).toFixed(1)}%)
+• 每月固定成本 (FC)：${formatMoney(m.FC)}
+• 預估月銷售量 (Q)：${formatNumber(m.Q)} 件
+
+二、損益兩平點 (Break-Even Point) 計算結果：
+• 損益兩平銷售量：${formatNumber(Math.ceil(m.beUnits))} 件 (達到預估產能的 ${((m.beUnits / m.Q) * 100).toFixed(1)}% 即可打平)
+• 損益兩平營業額：${formatMoney(m.beRevenue)}
+• 本月份兩平達成日：第 ${m.beDays} 天
+
+三、獲利預測與抗風險指標：
+• 預估月營業額：${formatMoney(m.expectedRevenue)}
+• 稅前營業淨利 (EBIT)：${formatMoney(m.netProfit)}
+• 安全邊際率 (MoS)：${m.mosPct.toFixed(1)}% (防衝擊安全銷量：${formatNumber(Math.round(m.mosUnits))} 件)
+• 營業槓桿係數 (DOL)：${m.dol > 0 ? m.dol.toFixed(2) + 'x' : 'N/A'}
+--------------------------------------------------
+由 B-EVEN PRO 商業智慧決策引擎自動產出。`;
+          } else {
+            summaryText = `📊 BÁO CÁO PHÂN TÍCH ĐIỂM HÒA VỐN & ĐỘ NHẠY LỢI NHUẬN (B-EVEN PRO)
 -----------------------------------------------
 1. THÔNG SỐ ĐẦU VÀO:
 - Đơn giá bán (P): ${formatMoney(m.P)}
@@ -2841,11 +3448,12 @@
 - Đòn bẩy hoạt động (DOL): ${m.dol > 0 ? m.dol.toFixed(2) + 'x' : 'N/A'}
 -----------------------------------------------
 Được lập tự động từ công cụ B-EVEN PRO.`;
+          }
 
           navigator.clipboard.writeText(summaryText).then(() => {
-            showToast('Đã sao chép tóm tắt tài chính vào bộ nhớ tạm!');
+            showToast(d.toastCopied);
           }).catch(() => {
-            showToast('Lỗi khi sao chép, vui lòng thử lại.');
+            showToast(currentLang === 'zh' ? '複製失敗，請手動複製' : 'Lỗi khi sao chép, vui lòng thử lại.');
           });
         });
 
@@ -2878,10 +3486,10 @@
         }, 2800);
       }
 
-      // --- 12. INITIALIZATION ---
+      // --- 14. INITIALIZATION ---
       syncInputFieldsFromState();
       setupEventListeners();
-      renderAll();
+      setLanguage('vi');
 
     })();
   </script>
