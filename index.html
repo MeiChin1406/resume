@@ -1896,6 +1896,30 @@
           </div>
         </div>
 
+        <!-- Spotlight Callout for B-EVEN PRO Calculator -->
+        <div class="chart-card" style="grid-column: 1 / -1; background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%); border: 1px solid rgba(99, 102, 241, 0.3);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <div style="width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); flex-shrink: 0;">
+                <i class="fa-solid fa-calculator"></i>
+              </div>
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <h4 style="font-size: 1.12rem; font-weight: 800; color: var(--text-main); margin:0;" id="bannerSpotlightTitle">B-EVEN PRO — Hệ Thống Phân Tích Điểm Hòa Vốn & Độ Nhạy Lợi Nhuận</h4>
+                  <span style="font-size: 0.68rem; font-weight: 800; background: linear-gradient(90deg, #6366f1, #8b5cf6); color: white; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.05em;">NEW PROJECT</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 5px; margin-bottom: 0;" id="bannerSpotlightDesc">
+                  Ứng dụng web tài chính độc lập: Mô phỏng CVP, đòn bẩy hoạt động DOL, ma trận nhiệt 2 chiều và phân tích kịch bản What-If thời gian thực.
+                </p>
+              </div>
+            </div>
+            <a href="calculator.html" target="_blank" class="btn btn-primary" style="text-decoration: none; padding: 10px 22px; font-weight: 700; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <span id="bannerSpotlightBtn">Trải Nghiệm Trực Tiếp (線上體驗)</span>
+            </a>
+          </div>
+        </div>
+
       </div>
 
       <!-- 2. PROJECT CARDS CONTAINER -->
@@ -1913,6 +1937,9 @@
           </button>
           <button class="filter-btn" onclick="filterProjects('quality', this)" id="tabQuality">
             <i class="fa-solid fa-shield-halved"></i> <span id="lblTabQuality">Kiểm Soát QC & 5S</span>
+          </button>
+          <button class="filter-btn" onclick="filterProjects('finance', this)" id="tabFinance">
+            <i class="fa-solid fa-calculator"></i> <span id="lblTabFinance">Công Cụ Số & Quản Trị</span>
           </button>
         </div>
 
@@ -2061,6 +2088,42 @@
               <span class="project-skill-pill">An Toàn Lao Động</span>
               <span class="project-skill-pill">Ý Thức Kỷ Luật Cao</span>
               <span class="project-skill-pill">Đúng Giờ Tuyệt Đối</span>
+            </div>
+          </div>
+
+          <!-- Dự án 6: B-EVEN PRO Financial Analysis Tool -->
+          <div class="project-card" data-category="finance retail quality">
+            <div>
+              <div class="project-top">
+                <span class="project-badge" style="background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(139,92,246,0.15)); color: #6366f1; border-color: rgba(99,102,241,0.3);"><i class="fa-solid fa-calculator"></i> <span id="p6Badge">Ứng Dụng Web • Tài Chính Quản Trị</span></span>
+                <div class="project-icon-box" style="background: rgba(99,102,241,0.1); color: #6366f1;"><i class="fa-solid fa-chart-line"></i></div>
+              </div>
+              <h4 class="project-title" id="p6Title">Công Cụ Phân Tích Điểm Hòa Vốn CVP & Độ Nhạy Lợi Nhuận (B-EVEN PRO)</h4>
+              
+              <div class="project-kpi-box" style="border-left: 3px solid #6366f1;">
+                <i class="fa-solid fa-chart-pie project-kpi-icon" style="color: #6366f1;"></i>
+                <div class="project-kpi-text" id="p6Kpi">
+                  100% Client-side Offline • Ma Trận 2 Chiều 7x7 • Phân Tích Kịch Bản What-If
+                </div>
+              </div>
+
+              <p class="project-desc" id="p6Desc">
+                Ứng dụng tài chính quản trị trực quan hóa mô hình CVP (Cost-Volume-Profit), đòn bẩy hoạt động DOL, biên độ an toàn và ma trận nhiệt độ nhạy 2 chiều, hỗ trợ chủ doanh nghiệp lập kế hoạch giá và kiểm soát biến phí.
+              </p>
+            </div>
+
+            <div>
+              <div class="project-skills">
+                <span class="project-skill-pill">CVP Financial Modeling</span>
+                <span class="project-skill-pill">HTML5 Canvas Chart</span>
+                <span class="project-skill-pill">Sensitivity Heatmap</span>
+                <span class="project-skill-pill">What-If Simulation</span>
+              </div>
+              
+              <a href="calculator.html" target="_blank" class="btn btn-primary" style="margin-top: 18px; width: 100%; justify-content: center; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 700;">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span id="p6BtnText">Mở Trực Tiếp Công Cụ (線上體驗)</span>
+              </a>
             </div>
           </div>
 
@@ -2711,6 +2774,10 @@
         lblTabSemi: "Sản Xuất Bán Dẫn",
         lblTabRetail: "Dịch Vụ Bán Lẻ Hi-Life",
         lblTabQuality: "Kiểm Soát QC & 5S",
+        lblTabFinance: "Công Cụ Số & Quản Trị",
+        bannerSpotlightTitle: "B-EVEN PRO — Hệ Thống Phân Tích Điểm Hòa Vốn & Độ Nhạy Lợi Nhuận",
+        bannerSpotlightDesc: "Ứng dụng web tài chính độc lập: Mô phỏng CVP, đòn bẩy hoạt động DOL, ma trận nhiệt 2 chiều và phân tích kịch bản What-If thời gian thực.",
+        bannerSpotlightBtn: "Trải Nghiệm Trực Tiếp (線上體驗)",
         p1Badge: "Bán Dẫn / Cleanroom",
         p1Title: "Tối Ưu Hóa Dây Chuyền Phòng Sạch & Đạt 105% Năng Suất (UPH)",
         p1Kpi: "105% Chỉ Tiêu UPH • 0 Lỗi Tĩnh Điện ESD • 100% Tuân Thủ SOP",
@@ -2731,6 +2798,11 @@
         p5Title: "Duy Trì Hiện Trường 5S & Cam Kết 5 Năm An Toàn Tuyệt Đối",
         p5Kpi: "100% Đạt Chuẩn 5S Phân Xưởng • 5+ Năm Không Tai Nạn Lao Động",
         p5Desc: "Thực hiện sàng lọc, sắp xếp công cụ dụng cụ vào vị trí quy định, vệ sinh thiết bị sạch sẽ trước và sau mỗi ca trực. Nghiêm túc chấp hành nội quy xưởng, được quản lý người Đài Loan đánh giá cao tính kỷ luật.",
+        p6Badge: "Ứng Dụng Web • Tài Chính Quản Trị",
+        p6Title: "Công Cụ Phân Tích Điểm Hòa Vốn CVP & Độ Nhạy Lợi Nhuận (B-EVEN PRO)",
+        p6Kpi: "100% Client-side Offline • Ma Trận 2 Chiều 7x7 • Phân Tích Kịch Bản What-If",
+        p6Desc: "Ứng dụng tài chính quản trị trực quan hóa mô hình CVP (Cost-Volume-Profit), đòn bẩy hoạt động DOL, biên độ an toàn và ma trận nhiệt độ nhạy 2 chiều, hỗ trợ chủ doanh nghiệp lập kế hoạch giá và kiểm soát biến phí.",
+        p6BtnText: "Mở Trực Tiếp Công Cụ (線上體驗)",
         tagPref: "Job Conditions",
         headingPref: "Nguyện Vọng & Điều Kiện Làm Việc (希望職缺)",
         subPref: "Sẵn sàng cống hiến lâu dài, tinh thần trách nhiệm cao và chấp hành kỷ luật nhà máy.",
@@ -2878,6 +2950,10 @@
         lblTabSemi: "半導體產線",
         lblTabRetail: "萊爾富門市",
         lblTabQuality: "品檢QC與5S",
+        lblTabFinance: "數位工具與商業決策",
+        bannerSpotlightTitle: "B-EVEN PRO — 商業損益平衡點 (CVP) 與利潤敏感度分析工具",
+        bannerSpotlightDesc: "獨立 Web 應用：CVP 損益平衡建模、營運槓桿 (DOL)、雙向利潤敏感度熱力圖與即時 What-If 情境模擬。",
+        bannerSpotlightBtn: "線上體驗工具 (立即開啟)",
         p1Badge: "半導體 / 無塵室",
         p1Title: "半導體無塵室產線效能優化與突破 105% 產能目標 (UPH)",
         p1Kpi: "達成 105% UPH 產出 • 0 靜電防護疏失 • 100% 遵從 SOP",
@@ -2898,6 +2974,11 @@
         p5Title: "落實 5S 現場管理與連續 5 年以上零工安事故承諾",
         p5Kpi: "100% 達成廠區 5S 評比 • 5+ 年保持安全零災害紀錄",
         p5Desc: "每日落實整理、整頓、清掃、清潔與素養，工具物料歸位明確，嚴守廠區個人防護裝備，獲主管同仁肯定。",
+        p6Badge: "Web 應用 • 商業財務決策",
+        p6Title: "B-EVEN PRO 商業損益平衡點 (CVP) 與利潤敏感度決策分析工具",
+        p6Kpi: "100% 獨立單檔離線運行 • 7x7 雙維度敏感度熱力矩陣 • What-If 情境模擬",
+        p6Desc: "專為商業運營打造的現代化財務決策工具，可視化 CVP 損益平衡模型、營運槓桿係數 (DOL)、安全邊際率及 2D 雙向利潤敏感度熱力圖，支援即時 What-If 模擬與專業損益報表。",
+        p6BtnText: "線上體驗工具 (立即開啟)",
         tagPref: "Job Conditions",
         headingPref: "希望應徵條件 (Job Condition)",
         subPref: "出勤紀錄優良、配合度高、服從主管調度與產線安排。",
