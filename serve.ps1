@@ -1,11 +1,17 @@
-$port = 8088
+$port = 8089
 $prefix = "http://localhost:$port/"
-$root = "C:\Users\J501\.gemini\antigravity\scratch\ai-avatar-resume-chatbot"
+$root = $PSScriptRoot
 
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add($prefix)
 $listener.Start()
-Write-Host "Server running at $prefix"
+Write-Host "=========================================================="
+Write-Host " B-EVEN PRO - May chu xem truoc cuc bo (Local Server)"
+Write-Host " Dang chay tai: $prefix"
+Write-Host " Nhap Ctrl+C de dung server"
+Write-Host "=========================================================="
+
+Start-Process $prefix
 
 while ($listener.IsListening) {
     try {
@@ -37,6 +43,6 @@ while ($listener.IsListening) {
         }
         $response.OutputStream.Close()
     } catch {
-        Write-Host "Error handling request: $_"
+        # ignore abort/close exceptions on shutdown
     }
 }
